@@ -68,12 +68,357 @@ addEventListener('DOMContentLoaded',()=>{
 </script>
 
 <style>#allrecords .ym{--ym-photo:url("/assets/yana-04.jpg")}body{margin:0;background:#fdfbf6}</style>
+<style>/* ссылки «Смотреть» */
+#allrecords .ym .do>a{display:flex;flex-direction:column}
+#allrecords .ym .do .more-l{margin-top:auto;padding-top:26px;color:var(--pink);font-weight:800;font-size:16px;transition:transform .25s}
+#allrecords .ym .do>a:hover .more-l{transform:translateX(6px)}
+/* тёмные разделы */
+#allrecords .ym .dark{--bg:#17111d;--bg2:#17111d;--ink:#fbf4f8;--ink2:#d9d0de;--muted:#a79db0;--line:rgba(255,255,255,.14);--pink:#ff6fb1;--teal:#3fe0d0;--card:rgba(255,255,255,.06);color:var(--ink);position:relative;overflow:hidden;
+ background:radial-gradient(45% 40% at 90% 8%,rgba(63,224,208,.20),transparent 70%),radial-gradient(45% 40% at 4% 92%,rgba(255,111,177,.20),transparent 70%),#17111d!important}
+#allrecords .ym .dark .card{box-shadow:none}
+#allrecords .ym .dark .card.glowcard-t,#allrecords .ym .dark .card.glowcard-p{background:var(--card)}
+#allrecords .ym .dark .card .go{border-color:rgba(255,255,255,.25)}
+#allrecords .ym .dark .conv .st{background:var(--card)}
+#allrecords .ym .dark .award{background:rgba(255,255,255,.08);border-color:var(--line)}
+#allrecords .ym .dark .story h3,#allrecords .ym .dark .facts b{color:var(--ink)}
+#allrecords .ym .dark .ring .big{background:linear-gradient(180deg,#fff,#3fe0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#allrecords .ym .dark .ring .unit{color:var(--teal)}
+/* залитые карточки */
+#allrecords .ym .card.fill-p,#allrecords .ym .card.fill-t{border-color:transparent;color:#fff;--muted:rgba(255,255,255,.86);--ink2:#fff}
+#allrecords .ym .card.fill-p{background:linear-gradient(140deg,#d93a80,#ee5f9f)}
+#allrecords .ym .card.fill-t{background:linear-gradient(140deg,#0a7d73,#12a596)}
+#allrecords .ym .card[class*=fill-] .num,#allrecords .ym .card[class*=fill-] .num *{color:#fff}
+#allrecords .ym .card[class*=fill-] .tag{color:#fff;border-color:rgba(255,255,255,.55)}
+#allrecords .ym .card[class*=fill-] .go{border-color:rgba(255,255,255,.55);color:#fff}
+#allrecords .ym a.card[class*=fill-]:hover .go{background:#fff;color:#1f1a24}
+/* СМИ — газетная полоса */
+#allrecords .ym .news-head{display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:end;border-top:8px solid var(--ink);padding-top:30px}
+#allrecords .ym .news-head .lead{margin:0;font-size:18px}
+#allrecords .ym .news-grid{display:grid;grid-template-columns:1.75fr 1fr;gap:56px;margin-top:44px;border-top:1px solid var(--ink)}
+#allrecords .ym .nrow{position:relative;display:grid;grid-template-columns:1.25fr 1fr 28px;gap:2px 28px;align-items:center;padding:24px 0;border-bottom:1px solid var(--ink);transition:padding .3s,color .3s;isolation:isolate}
+#allrecords .ym .nrow::before{content:"";position:absolute;inset:0 -20px;background:var(--pink);transform:scaleY(0);transform-origin:bottom;transition:transform .3s;z-index:-1;border-radius:14px}
+#allrecords .ym .nrow:hover{padding-left:12px;color:#fff}
+#allrecords .ym .nrow:hover::before{transform:scaleY(1)}
+#allrecords .ym .nrow:hover .nk,#allrecords .ym .nrow:hover .nt{color:#fff}
+#allrecords .ym .nk{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+#allrecords .ym .nrow b{font-size:clamp(38px,4.3vw,62px);font-weight:900;letter-spacing:-.045em;line-height:1.05}
+#allrecords .ym .nt{font-size:15.5px;line-height:1.45;color:var(--ink2)}
+#allrecords .ym .nrow i{font-style:normal;font-size:20px}
+#allrecords .ym .clips{position:relative;min-height:520px}
+#allrecords .ym .clips img{position:absolute;display:block;border:8px solid #fff;border-radius:4px;box-shadow:0 30px 60px -24px rgba(31,26,36,.55);transition:transform .5s}
+#allrecords .ym .clips .c1{width:92%;top:34px;right:0;transform:rotate(3deg)}
+#allrecords .ym .clips .c2{width:86%;bottom:6px;left:-26px;transform:rotate(-5deg)}
+#allrecords .ym .news-grid:hover .c1{transform:rotate(1deg) translateY(-8px)}
+#allrecords .ym .news-grid:hover .c2{transform:rotate(-2deg) translateY(6px)}
+#allrecords .ym .more-press{display:flex;flex-wrap:wrap;gap:10px 34px;padding:24px 0;border-bottom:4px double var(--ink);font-size:21px;font-weight:800;letter-spacing:-.02em}
+#allrecords .ym .more-press a:hover{color:var(--pink)}
+/* бренд-медиа — лента */
+#allrecords .ym .strip{display:flex;gap:18px;margin-top:44px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(56px,calc((100vw - 1280px)/2 + 56px)) 26px;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
+#allrecords .ym .strip .card{flex:0 0 350px;min-height:430px;scroll-snap-align:center;gap:16px}
+#allrecords .ym .strip .pic{margin:-30px -30px 6px;height:196px;background-size:cover;background-position:center}
+#allrecords .ym .strip .card .num{font-size:44px;line-height:1}
+#allrecords .ym .strip .card .num.xl{font-size:96px}
+#allrecords .ym .strip .card .what{margin-top:0}
+#allrecords .ym .strip .pic~.go{background:#17111d;border-color:rgba(255,255,255,.3);top:175px}
+#allrecords .ym .strip .card>.tag{max-width:calc(100% - 46px);font-size:11px;letter-spacing:.07em;border-radius:18px;line-height:1.35}
+#allrecords .ym .strip a[href*=passportivity] .num{font-size:36px}
+/* Telegram */
+#allrecords .ym .tgsec{background:radial-gradient(60% 60% at 80% 30%,rgba(63,224,208,.28),transparent 70%),#0b3a3d!important}
+#allrecords .ym .tg-grid{display:grid;grid-template-columns:1fr 1.18fr;gap:60px;align-items:center}
+#allrecords .ym .tg-num{display:block;margin-top:44px}
+#allrecords .ym .tg-num b{display:block;font-size:clamp(76px,9vw,132px);font-weight:900;letter-spacing:-.055em;line-height:.9;color:var(--teal);white-space:nowrap}
+#allrecords .ym .tg-num>span{display:block;font-size:20px;line-height:1.4;margin-top:18px;max-width:440px}
+#allrecords .ym .tg-num small{display:block;margin-top:8px;font-size:15px;color:#a9c9c8}
+#allrecords .ym .tg-ped{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);max-width:460px}
+#allrecords .ym .tg-ped h5{font-size:28px;font-weight:800;letter-spacing:-.02em}
+#allrecords .ym .tg-ped p{font-size:16px;line-height:1.5;color:var(--ink2);margin-top:8px}
+#allrecords .ym .tg-links{display:grid;gap:9px;margin-top:22px;font-size:15.5px;font-weight:700;color:var(--teal)}
+#allrecords .ym .tg-links a:hover{color:var(--pink)}
+#allrecords .ym .phones{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+#allrecords .ym .phone{background:#fff;color:#1f1a24;border:9px solid #10151a;border-radius:42px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.6);height:640px}
+#allrecords .ym .phone.two{margin-top:74px}
+#allrecords .ym .ph-top{display:flex;gap:11px;align-items:center;padding:18px 16px 12px;border-bottom:1px solid #e9e6ea}
+#allrecords .ym .ph-top b{display:block;font-size:15px}#allrecords .ym .ph-top span{font-size:12.5px;color:#7a7282}
+#allrecords .ym .ava{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff;background:#0e9f91}
+#allrecords .ym .ava.p{background:#e0488c}
+#allrecords .ym .ph-body{background:#d9ece6;padding:12px;display:grid;gap:12px;align-content:start;min-height:100%}
+#allrecords .ym .msg{display:block;background:#fff;border-radius:16px 16px 16px 5px;overflow:hidden;padding-bottom:10px;font-size:13.5px;line-height:1.42;transition:transform .25s}
+#allrecords .ym .msg:hover{transform:scale(1.02)}
+#allrecords .ym .msg img{display:block;width:100%}
+#allrecords .ym .msg b{display:block;padding:10px 12px 0;font-size:14.5px;line-height:1.3}#allrecords .ym .msg p{padding:6px 12px 0}
+#allrecords .ym .re{display:flex;gap:5px;align-items:center;padding:10px 12px 0;font-size:12px}
+#allrecords .ym .re span{background:#e3f4f1;border-radius:99px;padding:3px 8px;color:#0b6f65;font-weight:700;white-space:nowrap}#allrecords .ym .re em{margin-left:auto;font-style:normal;color:#8a8390}
+/* комикс */
+#allrecords .ym .comic{display:grid;grid-template-columns:1fr 1.25fr;gap:30px;padding:0 0 0 44px;min-height:470px;background:radial-gradient(rgba(31,26,36,.16) 1.3px,transparent 1.5px) 0 0/13px 13px,#ffd84d;border:3px solid #1f1a24;color:#1f1a24;--muted:#4a4352}
+#allrecords .ym .comic .comic-t{align-self:center;display:grid;gap:22px;justify-items:start}
+#allrecords .ym .comic .tag{border-color:#1f1a24;color:#1f1a24;background:#fff}
+#allrecords .ym .comic .num{font-size:170px;color:#e0488c;-webkit-text-stroke:3px #1f1a24}
+#allrecords .ym .comic .what{font-size:22px;font-weight:700}#allrecords .ym .comic .what small{font-weight:500;font-size:16px}
+#allrecords .ym .covers{position:relative}
+#allrecords .ym .covers img{position:absolute;width:266px;border:3px solid #1f1a24;box-shadow:9px 9px 0 #1f1a24;transition:transform .4s}
+#allrecords .ym .covers img:nth-child(1){left:0;top:112px;width:190px;transform:rotate(-9deg)}
+#allrecords .ym .covers img:nth-child(2){left:130px;top:50px;transform:rotate(-3deg)}
+#allrecords .ym .covers img:nth-child(3){left:350px;top:34px;transform:rotate(5deg)}
+#allrecords .ym .comic:hover .covers img:nth-child(1){transform:rotate(-13deg) translateX(-14px)}
+#allrecords .ym .comic:hover .covers img:nth-child(3){transform:rotate(9deg) translateX(14px)}
+#allrecords .ym .comic .go{background:#fff;border-color:#1f1a24}
+/* движение */
+html.js #allrecords .ym .pipe6 .step h5,html.js #allrecords .ym .pipe6 .step p,html.js #allrecords .ym .pipe6 .node{transition:opacity .5s,transform .5s}
+html.js #allrecords .ym .pipe6:not(.in) .step h5,html.js #allrecords .ym .pipe6:not(.in) .step p{opacity:0;transform:translateY(14px)}
+html.js #allrecords .ym .pipe6 .step:nth-child(2) *{transition-delay:0.00s!important}
+html.js #allrecords .ym .pipe6 .step:nth-child(3) *{transition-delay:0.25s!important}
+html.js #allrecords .ym .pipe6 .step:nth-child(4) *{transition-delay:0.50s!important}
+html.js #allrecords .ym .pipe6 .step:nth-child(5) *{transition-delay:0.75s!important}
+html.js #allrecords .ym .pipe6 .step:nth-child(6) *{transition-delay:1.00s!important}
+html.js #allrecords .ym .pipe6 .step:nth-child(7) *{transition-delay:1.25s!important}
+html.js #allrecords .ym .phone{transition:opacity .7s,translate .7s}html.js #allrecords .ym .phone:not(.in){opacity:0;translate:0 50px}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){#allrecords .ym a.card{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s,box-shadow .3s,border-color .3s}}
+@media (max-width:1000px){#allrecords .ym .tg-grid,#allrecords .ym .news-grid,#allrecords .ym .news-head{grid-template-columns:1fr}#allrecords .ym .clips{min-height:0;display:grid;gap:14px}#allrecords .ym .clips img{position:static;width:100%!important;transform:none!important}}
+@media (max-width:700px){#allrecords .ym .nrow{grid-template-columns:1fr 24px}#allrecords .ym .nrow .nt{grid-column:1/-1;grid-row:3}#allrecords .ym .phones{grid-template-columns:1fr}#allrecords .ym .phone{height:auto}#allrecords .ym .phone.two{margin-top:0}
+#allrecords .ym .strip{padding-left:24px;padding-right:24px}#allrecords .ym .strip .card{flex-basis:290px}
+#allrecords .ym .comic{grid-template-columns:1fr;padding:30px 24px 0}#allrecords .ym .comic .num{font-size:120px}#allrecords .ym .covers{height:330px}#allrecords .ym .covers img{width:170px}#allrecords .ym .covers img:nth-child(1){display:none}#allrecords .ym .covers img:nth-child(2){left:0;top:20px}#allrecords .ym .covers img:nth-child(3){left:132px;top:34px}}
+#allrecords .ym .nrow{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) 28px}
+#allrecords .ym .nrow b{font-size:clamp(36px,4vw,57px)}
+#allrecords .ym .card[class*=fill-]{box-shadow:0 18px 40px -24px rgba(31,26,36,.45)}
+@media (max-width:700px){#allrecords .ym .nrow{grid-template-columns:1fr 24px}}
+@media (min-width:701px){#allrecords .ym .covers img:nth-child(2){left:112px;width:250px;top:46px}#allrecords .ym .covers img:nth-child(3){left:306px;width:250px;top:36px}}
+#allrecords .ym .comic .go{top:auto;bottom:22px}
+#allrecords .ym a.card:not(:hover){transform:none}
+/* Lassie — веер карточек товара */
+#allrecords .ym .lassie{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);gap:10px;min-height:400px;background:linear-gradient(120deg,#fff 30%,#e2f6f3)}
+#allrecords .ym .las-t{display:flex;flex-direction:column;gap:22px}
+#allrecords .ym .las-t .num{margin-top:auto}
+#allrecords .ym .deck{position:relative}
+#allrecords .ym .pc{position:absolute;left:50%;top:50%;width:164px;margin:-142px 0 0 -74px;background:#fff;border:3px solid #1f1a24;border-radius:20px;padding:10px 10px 14px;box-shadow:0 22px 36px -20px rgba(31,26,36,.6);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);color:#1f1a24}
+#allrecords .ym .pc-i{position:relative;display:block;border-radius:12px;height:170px;padding:12px 0}
+#allrecords .ym .pc-i svg{display:block;height:146px;margin:0 auto}
+#allrecords .ym .pc-i em{position:absolute;left:8px;bottom:8px;background:#1f1a24;color:#fff;font-style:normal;font-weight:800;font-size:12px;border-radius:99px;padding:4px 9px}
+#allrecords .ym .pc strong{display:block;font-size:15px;font-weight:800;margin:11px 3px 3px;letter-spacing:-.01em}
+#allrecords .ym .pc small{display:block;font-size:12.5px;line-height:1.35;color:#6d6475;margin:0 3px;min-height:34px}
+#allrecords .ym .pc1{transform:translate(-146px,12px) rotate(-9deg)}
+#allrecords .ym .pc2{z-index:2}
+#allrecords .ym .pc3{transform:translate(146px,14px) rotate(9deg)}
+#allrecords .ym .lassie:hover .pc1{transform:translate(-156px,0) rotate(-12deg)}
+#allrecords .ym .lassie:hover .pc2{transform:translateY(-14px)}
+#allrecords .ym .lassie:hover .pc3{transform:translate(152px,0) rotate(12deg)}
+#allrecords .ym .lassie .go{z-index:3;background:#fff}
+/* кнопка «Написать» */
+#allrecords .ym nav .cta{display:inline-flex;align-items:center;gap:9px;background:var(--pink);border-color:var(--pink);color:#fff;font-weight:800;white-space:nowrap;padding:13px 22px;box-shadow:0 12px 26px -12px rgba(224,72,140,.85);transition:.25s}
+#allrecords .ym nav .cta svg{width:19px;height:19px}
+#allrecords .ym nav .cta:hover{background:#1f1a24;border-color:#1f1a24;transform:translateY(-2px)}
+@media (max-width:1100px){#allrecords .ym .lassie,#allrecords .ym .lassie+.span-4{grid-column:1/-1}}
+@media (max-width:700px){#allrecords .ym .lassie{display:flex;flex-direction:column}#allrecords .ym .deck{height:270px;margin:0 -10px}#allrecords .ym .pc small{display:none}#allrecords .ym .pc1 strong{margin-right:18px}#allrecords .ym .pc3 strong{margin-left:24px}#allrecords .ym .pc{width:116px;margin-left:-58px;margin-top:-124px;padding:7px 7px 10px;border-radius:16px}#allrecords .ym .pc strong{font-size:13px}#allrecords .ym .pc small{font-size:11px}#allrecords .ym .pc-i em{font-size:10.5px;left:5px;bottom:5px;padding:3px 7px}#allrecords .ym .pc-i{height:140px}#allrecords .ym .pc-i svg{height:118px}#allrecords .ym .pc1{transform:translate(-88px,14px) rotate(-9deg)}#allrecords .ym .pc3{transform:translate(88px,16px) rotate(9deg)}#allrecords .ym .lassie:hover .pc1{transform:translate(-90px,6px) rotate(-10deg)}#allrecords .ym .lassie:hover .pc3{transform:translate(90px,6px) rotate(10deg)}#allrecords .ym nav .cta{padding:11px 15px;font-size:min(14px,3.6vw)}#allrecords .ym .strip a[href*=passportivity] .num{font-size:29px}}
+@media (min-width:901px) and (max-width:1200px){#allrecords .ym nav .links{gap:16px;font-size:14px}#allrecords .ym nav .links a{white-space:nowrap}}
+#allrecords .ym .pc strong{text-align:center;margin:12px 0 2px;line-height:1.2}
+#allrecords .ym .pc1 strong{margin-right:14px}#allrecords .ym .pc3 strong{margin-left:16px}
+#allrecords .ym .pc{margin-top:-124px}
+/* кнопка в углу: появляется, когда верхняя ушла с экрана, и прячется у контактов */
+#allrecords .ym.floatbox{height:0;overflow:visible}
+#allrecords .ym .floatcta{position:fixed;right:28px;bottom:26px;z-index:50;display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#fff;font-weight:800;font-size:16px;white-space:nowrap;padding:16px 24px;border-radius:99px;box-shadow:0 14px 34px -10px rgba(31,26,36,.55);opacity:0;visibility:hidden;transform:translateY(20px);transition:.3s}
+#allrecords .ym .floatcta.on{opacity:1;visibility:visible;transform:none}
+#allrecords .ym .floatcta:hover{background:#1f1a24}
+#allrecords .ym .floatcta svg{width:20px;height:20px}
+@media print{#allrecords .ym .floatcta{display:none}}
+/* «Что я делаю» — цветные карточки с рисунками */
+#allrecords .ym .do{gap:18px;border:0}
+#allrecords .ym .do>a.dc{--ink:#1f1a24;--ink2:#2d2633;color:#1f1a24;border:0!important;border-radius:28px;padding:24px 28px 28px!important;transition:transform .3s}
+#allrecords .ym .do>a.dc:hover{background-image:none;transform:translateY(-8px)}
+#allrecords .ym .dc-i{height:176px;margin-bottom:18px}
+#allrecords .ym .dc-i svg{display:block;height:100%;max-width:100%;transition:transform .4s cubic-bezier(.2,.9,.3,1.4);transform-origin:50% 80%}
+#allrecords .ym .do>a.dc:hover .dc-i svg{transform:rotate(-4deg) scale(1.06)}
+#allrecords .ym .do>a.dc .ix{position:absolute;right:26px;top:24px;color:#1f1a24!important;background:rgba(255,255,255,.6);border-radius:99px;padding:5px 12px;letter-spacing:.04em}
+#allrecords .ym .do>a.dc h4{color:#1f1a24;margin:0 0 10px}
+#allrecords .ym .do>a.dc .more-l{align-self:flex-start;margin-top:auto;padding:11px 20px;border-radius:99px;background:#1f1a24;color:#fff;font-size:15px}
+#allrecords .ym .do>a.dc p{margin-bottom:24px}
+/* конвейер с роботами */
+#allrecords .ym .conv{gap:0;border-radius:28px;overflow:hidden;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,#d9ccff;isolation:isolate}
+#allrecords .ym .dark .conv .st{border:0;border-radius:0;background:linear-gradient(#251d2c,#251d2c) 0 228px/100% 100% no-repeat;padding:26px 18px 28px}
+#allrecords .ym .conv .st:first-child{padding-left:28px}
+#allrecords .ym .rob{position:relative;z-index:2;height:186px;margin-bottom:46px}
+#allrecords .ym .rob svg{display:block;height:100%;max-width:100%;margin:0 auto;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
+#allrecords .ym .st:nth-child(2n) .rob svg{animation-delay:-1.1s}#allrecords .ym .st:nth-child(3n) .rob svg{animation-delay:-1.9s}
+@keyframes bob{50%{transform:translateY(-5px) rotate(1.2deg)}}
+#allrecords .ym .conv .st::before{content:"";position:absolute;left:0;right:0;top:208px;height:22px;border-top:4px solid #1f1a24;border-bottom:4px solid #1f1a24;background:repeating-linear-gradient(90deg,#ffd84d 0 14px,#1f1a24 14px 18px);background-size:36px 100%;animation:belt 1.6s linear infinite;z-index:1}
+@keyframes belt{to{background-position:36px 0}}
+#allrecords .ym .conv .st::after,#allrecords .ym .conv .st:not(:last-child)::after{content:"";display:block;position:absolute;left:0;right:auto;top:166px;width:32px;height:42px;transform:translateX(-50%);z-index:0;border:3.5px solid #1f1a24;border-radius:5px;background:linear-gradient(#e0488c,#e0488c) 5px 7px/15px 4px no-repeat,repeating-linear-gradient(#cfc7d3 0 3px,transparent 3px 7px) 5px 15px/15px 17px no-repeat,#fff;animation:sheet 7s linear infinite}
+@keyframes sheet{from{left:0}to{left:100%}}
+/* иконки инструментов */
+#allrecords .ym .ti{position:absolute;right:22px;top:22px;width:76px;height:76px;border-radius:22px;padding:8px;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+#allrecords .ym .ti svg{display:block;width:100%;height:100%}
+#allrecords .ym .tools .card:hover .ti{transform:rotate(-8deg) scale(1.1)}
+#allrecords .ym .tools .card{min-height:290px}#allrecords .ym .tools .card .head2{margin-top:22px}
+@media (max-width:1100px) and (min-width:701px){#allrecords .ym .do{grid-template-columns:1fr 1fr}#allrecords .ym .conv{grid-template-columns:repeat(6,190px);overflow-x:auto}}
+@media (max-width:700px){#allrecords .ym .do{gap:14px}#allrecords .ym .do>a.dc{padding:20px 22px 24px!important}#allrecords .ym .dc-i{height:140px;margin-bottom:14px}
+#allrecords .ym .conv{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-left:-24px;margin-right:-24px;border-radius:0;scrollbar-width:none}#allrecords .ym .conv .st{flex:0 0 200px;scroll-snap-align:center}}
+/* === телефон === */
+#allrecords .ym .nob{display:inline;white-space:nowrap;font:inherit;color:inherit}
+@media (max-width:700px){
+#allrecords .ym .sec,#allrecords .ym .ai{padding-top:76px;padding-bottom:72px}
+#allrecords .ym .hero{padding-top:96px}
+#allrecords .ym .photo{width:auto;height:370px;margin:0 24px 8px;border-radius:32px;background-position:50% 30%}
+#allrecords .ym .hero-text{padding-top:34px!important}
+#allrecords .ym .hero-actions{gap:8px;margin-top:30px}
+#allrecords .ym .hero-actions .btn{padding-left:20px;padding-right:20px;white-space:nowrap}
+#allrecords .ym .stats .wrap{column-gap:20px}
+#allrecords .ym .stat{padding:26px 0 24px}
+#allrecords .ym .stat:nth-child(-n+2){border-top:0}
+#allrecords .ym .do{margin-top:36px}
+#allrecords .ym .do>*{padding:24px 0 26px!important}
+#allrecords .ym .do .more-l{padding-top:16px}
+#allrecords .ym .story .facts b{white-space:nowrap}
+#allrecords .ym .card>.tag{max-width:calc(100% - 46px);font-size:11px;letter-spacing:.08em;border-radius:18px;line-height:1.35}
+/* СМИ */
+#allrecords .ym .news-head{gap:16px;border-top-width:6px;padding-top:22px}
+#allrecords .ym .news-grid{grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px;border-top:0}
+#allrecords .ym .clips{order:-1;display:block;position:relative;height:88vw;max-height:440px;margin-bottom:24px}
+#allrecords .ym .clips img{position:absolute;border-width:6px}
+#allrecords .ym .clips .c1{width:80%!important;top:8px;right:-4px;transform:rotate(4deg)!important}
+#allrecords .ym .clips .c2{width:72%!important;bottom:10px;left:-6px;transform:rotate(-5deg)!important}
+#allrecords .ym .rows{border-top:1px solid var(--ink)}
+#allrecords .ym .nrow{grid-template-columns:minmax(0,1fr) 24px;padding:18px 0 20px;gap:6px 4px}
+#allrecords .ym .nrow b{font-size:min(12vw,62px);line-height:1}
+#allrecords .ym .nrow i{font-size:24px;color:var(--pink);text-align:right}
+#allrecords .ym .more-press{gap:8px 20px;font-size:20px;padding:20px 0}
+/* схема выпуска: шаги в столбик по линии слева */
+#allrecords .ym .pipe6{display:block;position:relative;padding:0}
+#allrecords .ym .pipe6 .rail{display:none}
+#allrecords .ym .pipe6::before{display:block;content:"";left:21px;right:auto;top:16px;bottom:40px;width:2px;height:auto;background:linear-gradient(var(--pink),var(--teal))}
+#allrecords .ym .pipe6 .step{position:relative;text-align:left;padding:0 0 24px 62px;margin:0;min-height:44px}
+#allrecords .ym .pipe6 .step:last-child{padding-bottom:0}
+#allrecords .ym .pipe6 .step .node{position:absolute;left:0;top:0;width:44px;height:44px;font-size:14px;margin:0}
+#allrecords .ym .pipe6 .step h5{margin:0 0 4px;padding-top:8px}
+#allrecords .ym .pipe6 .step p{margin:0;max-width:none}
+/* то, что листается вбок */
+#allrecords .ym .phones,#allrecords .ym .tools{display:flex;gap:14px;margin-left:-24px;margin-right:-24px;padding:4px 24px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#allrecords .ym .phone{flex:0 0 min(278px,76vw);height:560px;border-width:7px;scroll-snap-align:center}
+html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1;translate:none}
+#allrecords .ym .tools{gap:12px;padding-bottom:18px}
+#allrecords .ym .tools .card{flex:0 0 270px;min-height:230px;scroll-snap-align:center}
+#allrecords .ym .strip{margin-top:30px}
+}
+@media (max-width:700px){#allrecords .ym .floatcta{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:15px;padding:14px 19px}#allrecords .ym .pc{margin-top:-108px}}
+@media (max-width:700px){#allrecords .ym .pc3 strong{margin-left:26px;margin-right:4px}#allrecords .ym .pc1 strong{margin-right:20px}}
+/* рисунок в правом нижнем углу карточки */
+#allrecords .ym .do>a.dc{padding:26px 28px 28px!important}
+#allrecords .ym .do>a.dc .dc-i{position:absolute;right:16px;bottom:18px;height:min(142px,9.8vw);margin:0}
+#allrecords .ym .do>a.dc .ix{position:static;align-self:flex-start;margin-bottom:16px}
+#allrecords .ym .do>a.dc p{margin-bottom:120px}
+@media (max-width:700px){#allrecords .ym .do>a.dc{padding:22px 22px 24px!important}#allrecords .ym .do>a.dc .dc-i{height:108px;right:12px;bottom:16px}#allrecords .ym .do>a.dc p{margin-bottom:86px}}
+@media (min-width:701px) and (max-width:1100px){#allrecords .ym .do>a.dc .dc-i{height:120px}}
+/* ===== единый стиль: контур, сплошной цвет, точки, наклейки ===== */
+#allrecords .ym .hero,#allrecords .ym .sec.alt{background:radial-gradient(rgba(31,26,36,.10) 1.3px,transparent 1.5px) 0 0/16px 16px,#fdf6e6}
+#allrecords .ym .stats{background:#fdf6e6;border:0}
+#allrecords .ym .sec.alt .glow-pink,#allrecords .ym .sec.alt .glow-teal{display:none}
+#allrecords .ym .mk{background:linear-gradient(transparent 58%,#ffd84d 58% 94%,transparent 94%);padding:0 .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* сплошная карточка */
+#allrecords .ym .card.flat{--ink:#1f1a24;--ink2:#2d2633;--muted:#463e4e;--pink:#c42a70;--teal:#0a6f66;--line:rgba(31,26,36,.35);background:var(--f);color:#1f1a24;border:3px solid #1f1a24;box-shadow:6px 6px 0 #1f1a24}
+#allrecords .ym .dark .card.flat{border:0;box-shadow:none}
+#allrecords .ym .card.flat .num,#allrecords .ym .card.flat .num *,#allrecords .ym .card.flat .duo b,#allrecords .ym .card.flat .duo b *{color:#1f1a24}
+#allrecords .ym .card.flat .tag{background:#fff;border:2px solid #1f1a24;color:#1f1a24}
+#allrecords .ym .card.flat .go,#allrecords .ym .dark .card.flat .go,#allrecords .ym .strip .card.flat .pic~.go{background:#1f1a24;border-color:#1f1a24;color:#fff}
+#allrecords .ym .card.flat .chip{background:#fff;border:2px solid #1f1a24}
+#allrecords .ym .card.flat .stk{position:absolute;right:18px;bottom:16px;height:150px;pointer-events:none;transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+#allrecords .ym .stk svg{display:block;height:100%}
+#allrecords .ym .card.flat:hover .stk{transform:rotate(-4deg) scale(1.05)}
+/* первый экран */
+#allrecords .ym .name .last{background:linear-gradient(transparent 60%,#ffd84d 60% 93%,transparent 93%);-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);width:max-content;max-width:100%;padding:0 .08em;margin-left:-.08em}
+#allrecords .ym .photo{border:4px solid #1f1a24;box-shadow:16px 16px 0 #1f1a24;overflow:visible}
+#allrecords .ym .photo::before,#allrecords .ym .photo::after{display:none}
+#allrecords .ym .q{filter:none}
+#allrecords .ym .hs{position:absolute;display:block;z-index:3}#allrecords .ym .hs svg{display:block;width:100%}
+#allrecords .ym .hs1{width:150px;left:-74px;top:46px;transform:rotate(-7deg)}
+#allrecords .ym .hs2{width:158px;right:-52px;bottom:-34px}
+#allrecords .ym .hs3{width:62px;right:-30px;top:60px;transform:rotate(12deg)}
+#allrecords .ym .hs4{width:44px;left:-24px;bottom:90px;transform:rotate(-14deg)}
+#allrecords .ym .btn,#allrecords .ym nav .cta,#allrecords .ym .floatcta{border:3px solid #1f1a24;box-shadow:4px 4px 0 #1f1a24;transition:.18s}
+#allrecords .ym .btn.primary{background:#e0488c}#allrecords .ym .btn.ghost{background:#fff;border-color:#1f1a24}
+#allrecords .ym .btn:hover,#allrecords .ym nav .cta:hover,#allrecords .ym .floatcta.on:hover{transform:translate(3px,3px);box-shadow:1px 1px 0 #1f1a24}
+#allrecords .ym .floatcta{border-color:#fff;box-shadow:0 0 0 3px #1f1a24,0 14px 30px -6px rgba(31,26,36,.6)}
+#allrecords .ym .stats .wrap{gap:18px;padding-top:34px;padding-bottom:64px}
+#allrecords .ym .stats .stat,#allrecords .ym .stats .stat:first-child{border:3px solid #1f1a24;border-radius:24px;padding:24px 24px 22px;box-shadow:6px 6px 0 #1f1a24;background:#ffd84d}
+#allrecords .ym .stats .stat:nth-child(2){background:#ffb3d3}#allrecords .ym .stats .stat:nth-child(3){background:#a5e6de}#allrecords .ym .stats .stat:nth-child(4){background:#cdb8ff}
+#allrecords .ym .stats .stat b{color:#1f1a24!important;font-size:clamp(46px,4.8vw,72px)}#allrecords .ym .stats .stat>span{color:#2d2633}
+/* публикации */
+#allrecords .ym .news-head{grid-template-columns:auto 190px 1fr;gap:34px}
+#allrecords .ym .news-art svg{display:block;width:100%}
+#allrecords .ym .nk{justify-self:start;color:#1f1a24;background:#ffd84d;border:2px solid #1f1a24;border-radius:99px;padding:4px 11px;font-size:11px;letter-spacing:.07em;margin-bottom:6px}
+#allrecords .ym .nrow:nth-child(2) .nk{background:#a5e6de}#allrecords .ym .nrow:nth-child(3) .nk{background:#ffb3d3}#allrecords .ym .nrow:nth-child(4) .nk{background:#cdb8ff}
+#allrecords .ym .nrow:hover .nk{color:#1f1a24}
+#allrecords .ym .clips img{border:3px solid #1f1a24;box-shadow:8px 8px 0 #1f1a24}
+#allrecords .ym .more-press{gap:10px;border-bottom:0;font-size:17px}
+#allrecords .ym .more-press>*{background:#fff;border:2px solid #1f1a24;border-radius:99px;padding:8px 18px}
+#allrecords .ym .more-press a:hover{background:#ffd84d;color:#1f1a24}
+#allrecords .ym .m-chem .what{max-width:74%}
+/* блоги */
+#allrecords .ym .dark .award{background:#ffd84d;border:0;color:#1f1a24;box-shadow:none}#allrecords .ym .award small{color:#463e4e}
+#allrecords .ym .award .medal{background:#e0488c;color:#fff;border:3px solid #1f1a24}
+#allrecords .ym .feature{--ink:#1f1a24;--ink2:#2d2633;--muted:#463e4e;--pink:#c42a70;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/14px 14px,#b9dcff;border-radius:28px;padding:44px;margin-top:44px;color:#1f1a24}
+#allrecords .ym .dark .feature .story h3,#allrecords .ym .dark .feature .facts b{color:#1f1a24}
+#allrecords .ym .feature #ticks{filter:none}
+#allrecords .ym .feature .ring svg circle{display:none}
+#allrecords .ym .feature .ring svg circle:first-of-type{display:block;fill:#ffd84d;stroke:#1f1a24;stroke-width:7}
+#allrecords .ym .dark .feature .ring .big{background:none;-webkit-text-fill-color:#1f1a24;color:#1f1a24}
+#allrecords .ym .dark .feature .ring .unit{color:#1f1a24;font-weight:700}
+#allrecords .ym .card.flat .dots i{border:2.5px solid #1f1a24;box-shadow:none;opacity:1;background:#fff}#allrecords .ym .card.flat .dots i:nth-child(5n){background:#e0488c;box-shadow:none}
+#allrecords .ym #brand .grid12 .card.flat.span-7 .what{max-width:62%}
+#allrecords .ym .strip .card.flat .pic{border-bottom:4px solid #1f1a24}
+/* редакции */
+#allrecords .ym #teams .span-7 .head2,#allrecords .ym #teams .span-7 .body{max-width:100%}
+#allrecords .ym #teams .span-7 .chips{max-width:62%}
+#allrecords .ym #teams .pipe6 .node{border:3px solid #1f1a24!important;box-shadow:none!important;background:#ffd84d!important;color:#1f1a24}
+#allrecords .ym #teams .step:nth-child(3) .node{background:#ffb3d3!important}#allrecords .ym #teams .step:nth-child(4) .node{background:#a5e6de!important}#allrecords .ym #teams .step:nth-child(5) .node{background:#b9dcff!important}#allrecords .ym #teams .step:nth-child(6) .node{background:#ffc59a!important}#allrecords .ym #teams .step:nth-child(7) .node{background:#cdb8ff!important}
+#allrecords .ym #teams .pipe6::before{background:repeating-linear-gradient(90deg,#1f1a24 0 9px,transparent 9px 16px);height:3px;opacity:1}
+#allrecords .ym #teams .pipe6 .rail{background:#1f1a24;box-shadow:none;height:3px}
+#allrecords .ym #teams .span-6 .what{max-width:70%}
+#allrecords .ym .lassie.flat{background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/14px 14px,var(--f)}
+#allrecords .ym .card.comic{box-shadow:6px 6px 0 #1f1a24}
+/* подвал */
+#allrecords .ym .contact{background:radial-gradient(rgba(31,26,36,.16) 1.3px,transparent 1.5px) 0 0/14px 14px,#ffd84d;padding:110px 0 100px}
+#allrecords .ym .contact .eyebrow{color:#1f1a24}
+#allrecords .ym .contact h2 em{background:linear-gradient(transparent 58%,#ff9cc8 58% 94%,transparent 94%);-webkit-background-clip:border-box;background-clip:border-box;color:#1f1a24;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#allrecords .ym .contact .note,#allrecords .ym .contact .note a{color:#1f1a24}
+#allrecords .ym .contact .clist a,#allrecords .ym .contact .clist a.main{border:3px solid #1f1a24;box-shadow:5px 5px 0 #1f1a24;background:#fff;color:#1f1a24;transition:.18s}
+#allrecords .ym .contact .clist a.main{background:#e0488c;color:#fff}#allrecords .ym .contact .clist a:last-child{background:#a5e6de}
+#allrecords .ym .contact .clist a:hover{transform:translate(4px,4px);box-shadow:1px 1px 0 #1f1a24}
+#allrecords .ym .ct-art{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-bottom:-6px}
+#allrecords .ym .ct-art svg{height:150px;min-width:0}#allrecords .ym .ct-art svg:nth-child(2){height:170px}
+#allrecords .ym footer{background:#1f1a24;border:0;color:#b9afc2}#allrecords .ym footer a{color:#fff}
+@media (max-width:1100px){#allrecords .ym .news-head{grid-template-columns:1fr 150px}#allrecords .ym .news-head .lead{grid-column:1/-1}}
+@media (max-width:900px){#allrecords .ym .stats .stat{padding:20px 18px!important}#allrecords .ym .feature{padding:26px 22px}}
+@media (max-width:700px){
+#allrecords .ym .photo{margin:0 32px 14px 24px;box-shadow:9px 9px 0 #1f1a24}
+#allrecords .ym .hs1{width:104px;left:-14px;top:14px}#allrecords .ym .hs2{width:104px;right:-20px;bottom:-26px}#allrecords .ym .hs3{width:42px;right:-14px;top:36px}#allrecords .ym .hs4{display:none}
+#allrecords .ym .stats .wrap{gap:14px;padding-top:26px;padding-bottom:44px}
+#allrecords .ym .stats .stat,#allrecords .ym .stats .stat:first-child{border:3px solid #1f1a24;padding:16px 14px!important;box-shadow:4px 4px 0 #1f1a24;border-radius:20px}
+#allrecords .ym .stats .stat b{font-size:min(44px,11.4vw)}
+#allrecords .ym .news-head{grid-template-columns:1fr 104px;gap:14px}
+#allrecords .ym .more-press>*{font-size:15px;padding:7px 14px}
+#allrecords .ym .card.flat{box-shadow:4px 4px 0 #1f1a24}
+#allrecords .ym .card.flat .stk{position:static;height:120px;align-self:flex-end;order:9;margin-top:-10px}
+#allrecords .ym .m-chem .what,#allrecords .ym #brand .grid12 .card.flat.span-7 .what,#allrecords .ym #teams .span-7 .chips,#allrecords .ym #teams .span-6 .what{max-width:none}
+#allrecords .ym #teams .pipe6::before{background:repeating-linear-gradient(#1f1a24 0 9px,transparent 9px 16px);width:3px;height:auto}
+#allrecords .ym .contact{padding:72px 0 70px}#allrecords .ym .ct-art svg{height:112px}#allrecords .ym .ct-art svg:nth-child(2){height:128px}}
+#allrecords .ym .feature .ring svg circle:first-of-type{r:190px}#allrecords .ym .feature .tick{stroke:#1f1a24;stroke-width:6}#allrecords .ym .feature .tick.major{stroke:#e0488c;stroke-width:9}
+/* правки после просмотра */
+#allrecords .ym .news-head{grid-template-columns:minmax(0,1fr) 210px;gap:16px 34px}
+#allrecords .ym .news-head .lead{grid-column:1;max-width:680px}
+#allrecords .ym .news-head .news-art{grid-column:2;grid-row:1/3;align-self:end}
+#allrecords .ym .ai h2 em{background:none;-webkit-text-fill-color:#ffd84d;color:#ffd84d}
+#allrecords .ym .contact .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media (min-width:701px){#allrecords .ym #teams .span-5.flat .what,#allrecords .ym #smi .span-5.flat .what{max-width:54%}#allrecords .ym #smi .span-5.flat .stk{height:132px}#allrecords .ym #smi .span-5.flat{min-height:360px}}
+@media (max-width:900px){#allrecords .ym .contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){#allrecords .ym .news-head{grid-template-columns:minmax(0,1fr) 84px;gap:14px 6px}#allrecords .ym .news-head .lead{grid-column:1/-1}#allrecords .ym .news-head .news-art{grid-row:1}
+#allrecords .ym .contact .note{white-space:normal}#allrecords .ym .ct-art svg{height:auto;flex:0 1 96px}#allrecords .ym .ct-art svg:nth-child(2){height:auto;flex:0 1 136px}}
+@media (min-width:701px) and (max-width:1200px){#allrecords .ym .grid12 .card.flat .stk{height:104px}#allrecords .ym .ct-art svg{height:auto;flex:0 1 120px}#allrecords .ym .ct-art svg:nth-child(2){height:auto;flex:0 1 160px}#allrecords .ym #teams .span-5.flat .what,#allrecords .ym #smi .span-5.flat .what,#allrecords .ym #teams .span-6 .what,#allrecords .ym #brand .grid12 .card.flat.span-7 .what{max-width:50%}}
+@media (min-width:1201px) and (max-width:1439px){#allrecords .ym .ct-art svg{height:auto;flex:0 1 140px}#allrecords .ym .ct-art svg:nth-child(2){height:auto;flex:0 1 200px}}
+</style><script>addEventListener('DOMContentLoaded',()=>{const f=document.querySelector('.floatcta'),t=document.querySelector('nav .cta'),c=[...document.querySelectorAll('.ym')].filter(e=>!e.classList.contains('floatbox')).pop(),v=new Set(),o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));f.classList.toggle('on',!v.size)});o.observe(t);o.observe(c)});</script><script>addEventListener('DOMContentLoaded',()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches)return;
+document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')});c.addEventListener('pointerleave',()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')})})});</script>
 </head>
 <body><noscript><div><img src="https://mc.yandex.ru/watch/115263945" style="position:absolute; left:-9999px;" alt="" /></div></noscript><div id="allrecords"><div class="ym">
 <nav><div class="wrap">
   <a href="/companies" style="font-weight:800">Яна Мизгирёва</a>
   <div class="links"><a href="#do">Задачи</a><a href="#smi">СМИ</a><a href="#brand">Блоги и&nbsp;медиа</a><a href="#teams">Команды</a><a href="#ai">ИИ-агенты</a><a href="/companies">По компаниям</a></div>
-  <a class="cta" href="https://t.me/yanamizgireva">Написать в&nbsp;Telegram</a>
+  <a class="cta" href="https://t.me/yanamizgireva"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 3.2 2.9 10.5c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.7 3.5c.7.5 1.7.1 1.9-.8L23 4.5c.2-1-.6-1.7-1.4-1.3ZM9.6 13.8l8.3-6.6-6.6 7.9-.3 3-1.4-4.3Z"/></svg><span>Написать в&nbsp;Telegram</span></a>
 </div></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="glassFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="#ffb3d6" stop-opacity=".45"/><stop offset=".7" stop-color="#3fe0d0" stop-opacity=".35"/><stop offset="1" stop-color="#0f3f46" stop-opacity=".6"/></linearGradient>
@@ -83,28 +428,18 @@ addEventListener('DOMContentLoaded',()=>{
   <path id="guil" d="M150 90 L56 200 L150 310 L214 310 L120 200 L214 90 Z M262 90 L168 200 L262 310 L326 310 L232 200 L326 90 Z"/>
 </defs></svg>
 <header class="hero">
-  <div class="photo" role="img" aria-label="Яна Мизгирёва"></div>
+  <div class="photo" role="img" aria-label="Яна Мизгирёва"><i class="hs hs1"><svg viewBox="0 0 130 100" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20 8H110Q122 8 122 20V56Q122 68 110 68H62L42 90 40 68H20Q8 68 8 56V20Q8 8 20 8Z" fill="#fff" /><path d="M30 38 42 50 62 26" fill="none" stroke="#e0488c" stroke-width="9"/><path d="M78 30H104M78 46H96" fill="none" stroke="#12a596" stroke-width="8"/></g></svg></i><i class="hs hs2"><svg viewBox="20 0 160 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#c5b3ff" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#8d6bff" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#8d6bff" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#ffd84d" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#8d6bff" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><rect x="120" y="62" width="50" height="62" rx="6" fill="#fffdf8" /><path d="M130 78H160M130 90H160M130 102H148" fill="none" stroke="#cfc7d3" stroke-width="6"/><circle cx="134" cy="122" r="8" fill="#c5b3ff" /></g></svg></i><i class="hs hs3"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M30 5 37 22 55 23 41 35 46 53 30 43 14 53 19 35 5 23 23 22Z" fill="#ffd84d" /></g></svg></i><i class="hs hs4"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M30 5 37 22 55 23 41 35 46 53 30 43 14 53 19 35 5 23 23 22Z" fill="#ff9cc8" /></g></svg></i></div>
   <div class="wrap"><div class="hero-text">
-    <svg class="q q-open" viewBox="0 0 400 400" aria-hidden="true">
-  <use href="#guil" fill="#ff6fb1" opacity=".55" filter="url(#glow)" transform="translate(-14 10)"/>
-  <use href="#guil" fill="#3fe0d0" opacity=".45" filter="url(#glow)" transform="translate(16 -6)"/>
-  <use href="#guil" fill="url(#glassFill)" stroke="url(#glassEdge)" stroke-width="3" stroke-linejoin="round"/>
-  <use href="#guil" fill="url(#shine)"/>
-</svg>
+    <svg class="q q-open" viewBox="30 70 320 260" aria-hidden="true"><use href="#guil" fill="#e0488c" stroke="#1f1a24" stroke-width="17" stroke-linejoin="round"/></svg>
     <div class="eyebrow">Портфолио</div>
     <h1 class="name"><span>Яна</span><span class="last">Мизгирёва</span></h1>
     <p class="role">Контент-маркетолог и&nbsp;шеф‑редактор</p>
     <p class="sub">Решаю задачи бизнеса с&nbsp;помощью контента: привлекаю лиды, увеличиваю охваты, повышаю узнаваемость бренда и&nbsp;лояльность аудитории</p>
     <div class="hero-actions">
-      <a class="btn primary" href="https://t.me/yanamizgireva">Обсудить задачу ↗</a>
-      <a class="btn ghost" href="/resume">Резюме ↗</a>
+      <a class="btn primary" href="https://t.me/yanamizgireva">Обсудить задачу&nbsp;↗</a>
+      <a class="btn ghost" href="/resume">Резюме&nbsp;↗</a>
     </div>
-    <svg class="q q-close" viewBox="0 0 400 400" aria-hidden="true">
-  <use href="#guil" fill="#ff6fb1" opacity=".55" filter="url(#glow)" transform="translate(-14 10)"/>
-  <use href="#guil" fill="#3fe0d0" opacity=".45" filter="url(#glow)" transform="translate(16 -6)"/>
-  <use href="#guil" fill="url(#glassFill)" stroke="url(#glassEdge)" stroke-width="3" stroke-linejoin="round"/>
-  <use href="#guil" fill="url(#shine)"/>
-</svg>
+    <svg class="q q-close" viewBox="30 70 320 260" aria-hidden="true"><use href="#guil" fill="#12a596" stroke="#1f1a24" stroke-width="17" stroke-linejoin="round"/></svg>
   </div></div>
 </header>
 </div>
@@ -117,42 +452,41 @@ addEventListener('DOMContentLoaded',()=>{
 </div></section>
 </div>
 <div class="ym">
-<section class="sec" id="do">
+<section class="sec dark" id="do">
   <div class="glow-teal" style="right:-300px;top:-200px"></div>
   <div class="wrap">
     <div class="eyebrow">Что я&nbsp;делаю</div>
     <h2>Контент, который работает на&nbsp;бизнес</h2>
-    <div class="do"><a class="dolink" href="#teams"><div class="ix">01</div><h4>Контент-стратегия с&nbsp;нуля</h4><p>Подбираю каналы и&nbsp;форматы, собираю контент-план и&nbsp;выстраиваю выпуск материалов. Если контент в&nbsp;вашей компании уже есть, но не работает, помогу его настроить</p><span class="more-l">Смотреть →</span></a><a class="dolink" href="#smi"><div class="ix">02</div><h4>Публикации в&nbsp;СМИ</h4><p>Подбираю издания и&nbsp;UGC-площадки, питчу редакциям, оформляю документы и&nbsp;редактирую тексты. Материалы, которые я&nbsp;вела, вышли в&nbsp;«Коммерсанте», «Ведомостях» и&nbsp;«Финверсии»</p><span class="more-l">Смотреть →</span></a><a class="dolink" href="#brand"><div class="ix">03</div><h4>Блоги и&nbsp;бренд-медиа</h4><p>Запускаю и&nbsp;веду блоги компаний на Хабре и&nbsp;vc.ru. Для бренд-медиа беру интервью у&nbsp;экспертов и&nbsp;превращаю их в&nbsp;статьи и&nbsp;гайды, как в&nbsp;«Бизнес-секретах» Т-Банка</p><span class="more-l">Смотреть →</span></a><a class="dolink" href="#teams"><div class="ix">04</div><h4>Редакции и&nbsp;команды</h4><p>Руковожу командами от 10 человек: нанимаю, ввожу в&nbsp;работу, ставлю ТЗ авторам, дизайнерам и&nbsp;иллюстраторам</p><span class="more-l">Смотреть →</span></a><a class="dolink" href="#tg"><div class="ix">05</div><h4>Телеграм-каналы и&nbsp;адаптации</h4><p>Веду контент-план сама или вместе с&nbsp;SMM-специалистом: подсказываю, о&nbsp;чём писать и&nbsp;как подать тему аудитории. Пишу посты, адаптирую статьи для Дзена. Канал про маркетплейсы вырос до 30 000 подписчиков за год без рекламы</p><span class="more-l">Смотреть →</span></a><a class="dolink" href="#ai"><div class="ix">06</div><h4>Редакция с&nbsp;ИИ-агентами</h4><p>Работаю с&nbsp;ИИ-агентами: они берут на себя рутину и&nbsp;помогают с&nbsp;фактчеком, редактурой, корректурой и&nbsp;мониторингом публикаций</p><span class="more-l">Смотреть →</span></a></div>
+    <div class="do"><a class="dolink dc" style="background-color:#ffd84d" href="#teams"><div class="dc-i"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="28" y="34" width="160" height="124" rx="14" fill="#1f1a24" /><rect x="20" y="26" width="160" height="124" rx="14" fill="#fffdf8" /><path d="M20 56V40Q20 26 34 26H166Q180 26 180 40V56Z" fill="#e0488c" /><path d="M58 16V36M142 16V36" fill="none" /><rect x="34" y="68" width="26" height="26" rx="5" fill="#ffd84d" stroke-width="3.5"/><rect x="70" y="68" width="26" height="26" rx="5" fill="#fff" stroke-width="3.5"/><rect x="106" y="68" width="26" height="26" rx="5" fill="#a5e6de" stroke-width="3.5"/><rect x="142" y="68" width="26" height="26" rx="5" fill="#fff" stroke-width="3.5"/><rect x="34" y="105" width="26" height="26" rx="5" fill="#fff" stroke-width="3.5"/><rect x="70" y="105" width="26" height="26" rx="5" fill="#ff9cc8" stroke-width="3.5"/><rect x="106" y="105" width="26" height="26" rx="5" fill="#fff" stroke-width="3.5"/><rect x="142" y="105" width="26" height="26" rx="5" fill="#ffd84d" stroke-width="3.5"/><path d="M39 81 45 87 55 75M111 81 117 87 127 75" fill="none" /><g transform="translate(202 104) rotate(24)"><path d="M-9-46H9V30L0 50-9 30Z" fill="#ff9d5c" /><path d="M-9 30H9" fill="none" /><path d="M-9-46V-58H9V-46" fill="#ff9cc8" /><path d="M-3 43 0 50 3 43Z" fill="#1f1a24" /></g></g></svg></div><div class="ix">01</div><h4>Контент-стратегия с&nbsp;нуля</h4><p>Подбираю каналы и&nbsp;форматы, собираю контент-план и&nbsp;выстраиваю выпуск материалов. Если контент в&nbsp;вашей компании уже есть, но не работает, помогу его настроить</p><span class="more-l">Смотреть →</span></a><a class="dolink dc" style="background-color:#ffb3d3" href="#smi"><div class="dc-i"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="42" y="34" width="130" height="130" rx="8" fill="#1f1a24" /><path d="M30 26H164V156H46Q30 156 30 140Z" fill="#fffdf8" /><path d="M164 60H182V142Q182 156 172 156H150" fill="#e8e1ea" /><path d="M46 48H148" fill="none" stroke="#1f1a24" stroke-width="12"/><rect x="46" y="68" width="50" height="42" rx="4" fill="#12a596" /><path d="M48 106 64 88 76 98 84 90 94 102" fill="none" /><path d="M110 74H148M110 90H148M110 106H136" fill="none" stroke="#cfc7d3" stroke-width="6"/><path d="M46 126H148M46 140H120" fill="none" stroke="#cfc7d3" stroke-width="6"/><g transform="translate(190 60) rotate(-16)"><path d="M-34-12-34 14-14 14 26 38V-36L-14-12Z" fill="#e0488c" /><path d="M-14-12V14" fill="none" /><path d="M-26 14-20 42H-6L-10 16" fill="#ffd84d" /><path d="M38-12 50-20M40 4H56M38 18 50 26" fill="none" /></g></g></svg></div><div class="ix">02</div><h4>Публикации в&nbsp;СМИ</h4><p>Подбираю издания и&nbsp;UGC-площадки, питчу редакциям, оформляю документы и&nbsp;редактирую тексты. Материалы, которые я&nbsp;вела, вышли в&nbsp;«Коммерсанте», «Ведомостях» и&nbsp;«Финверсии»</p><span class="more-l">Смотреть →</span></a><a class="dolink dc" style="background-color:#a5e6de" href="#brand"><div class="dc-i"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="38" y="28" width="140" height="98" rx="12" fill="#1f1a24" /><rect x="32" y="22" width="140" height="98" rx="12" fill="#fffdf8" /><rect x="44" y="34" width="116" height="74" rx="5" fill="#fff" stroke-width="3.5"/><path d="M56 48H112" fill="none" stroke="#e0488c" stroke-width="10"/><path d="M56 64H148M56 78H148M56 92H126" fill="none" stroke="#cfc7d3" stroke-width="6"/><path d="M14 126H190L202 146Q202 152 194 152H10Q2 152 2 146Z" fill="#12a596" /><path d="M84 126 90 136H114L120 126" fill="none" /><g transform="translate(212 78) rotate(6)"><path d="M0 40V72M-16 74H16" fill="none" /><path d="M-24 4V14C-24 46 24 46 24 14V4" fill="none" /><rect x="-15" y="-46" width="30" height="72" rx="15" fill="#ffd84d" /><path d="M-15-22H-3M-15-8H-3M-15 6H-3" fill="none" /></g></g></svg></div><div class="ix">03</div><h4>Блоги и&nbsp;бренд-медиа</h4><p>Запускаю и&nbsp;веду блоги компаний на Хабре и&nbsp;vc.ru. Для бренд-медиа беру интервью у&nbsp;экспертов и&nbsp;превращаю их в&nbsp;статьи и&nbsp;гайды, как в&nbsp;«Бизнес-секретах» Т-Банка</p><span class="more-l">Смотреть →</span></a><a class="dolink dc" style="background-color:#b9dcff" href="#teams"><div class="dc-i"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><g transform="translate(50 82) scale(1)"><path d="M-37 78C-39 36-24 21 0 21S39 36 37 78Z" fill="#12a596" /><path d="M-22-4C-22-22 22-22 22-4V6C22 18 12 25 0 25S-22 18-22 6Z" fill="#f3c6a0" /><path d="M-23 2C-29-30-6-32 4-28 22-30 27-16 23 2 20-8 14-13 6-13-4-10-14-13-19-9-21-6-22-2-23 2Z" fill="#7a4a2b" /><rect x="-17" y="-3" width="14" height="12" rx="5" fill="none" stroke-width="3"/><rect x="3" y="-3" width="14" height="12" rx="5" fill="none" stroke-width="3"/><path d="M-3 2H3" fill="none" stroke-width="3"/><circle cx="-8" cy="3" r="1.5" fill="#1f1a24" /><circle cx="8" cy="3" r="1.5" fill="#1f1a24" /><path d="M-6 15C-3 18 3 18 6 15" fill="none" stroke-width="3.5"/></g><g transform="translate(190 82) scale(1)"><circle cx="0" cy="-30" r="12" fill="#1f1a24" /><path d="M-37 78C-39 36-24 21 0 21S39 36 37 78Z" fill="#ffd84d" /><path d="M-22-4C-22-22 22-22 22-4V6C22 18 12 25 0 25S-22 18-22 6Z" fill="#c98a5e" /><path d="M-23 4C-28-28 28-28 23 4 20-8 8-12 0-14-8-12-20-8-23 4Z" fill="#1f1a24" /><circle cx="-8" cy="3" r="1.5" fill="#1f1a24" /><circle cx="8" cy="3" r="1.5" fill="#1f1a24" /><path d="M-6 11C-3 15 3 15 6 11" fill="none" stroke-width="3.5"/></g><g transform="translate(120 72) scale(1.12)"><path d="M0-33C-14-36-25-29-27-19-35-13-34-3-31 3-37 9-36 19-30 23-31 32-22 36-15 32H15C22 36 31 32 30 23 36 19 37 9 31 3 34-3 35-13 27-19 25-29 14-36 0-33Z" fill="#ffcf5a" /><path d="M-29 6C-26 9-26 13-28 17M29 6C26 9 26 13 28 17" fill="none" stroke-width="3"/><path d="M-37 78C-39 36-24 21 0 21S39 36 37 78Z" fill="#e0488c" /><path d="M-22-4C-22-22 22-22 22-4V6C22 18 12 25 0 25S-22 18-22 6Z" fill="#ffe0cc" /><path d="M-22 1C-25-22-8-25 2-22 18-24 25-14 22 1 18-7 12-10 5-13-3-6-14-5-22 1Z" fill="#ffcf5a" /><circle cx="-8" cy="3" r="1.5" fill="#1f1a24" /><circle cx="8" cy="3" r="1.5" fill="#1f1a24" /><path d="M-6 11C-3 15 3 15 6 11" fill="none" stroke-width="3.5"/></g><rect x="12" y="140" width="216" height="20" rx="8" fill="#fffdf8" /><path d="M30 160V174M210 160V174" fill="none" stroke-width="7"/><path d="M88 140 82 104Q81 98 88 98H152Q159 98 158 104L152 140Z" fill="#8d6bff" /><circle cx="120" cy="119" r="6" fill="#fffdf8" stroke-width="3.5"/><g transform="translate(46 134) rotate(-6)"><rect x="-22" y="-6" width="44" height="10" rx="3" fill="#fff" stroke-width="3.5"/><rect x="-18" y="-15" width="40" height="9" rx="3" fill="#ff9cc8" stroke-width="3.5"/></g><path d="M182 122H204V134Q204 140 198 140H188Q182 140 182 134Z" fill="#fff" /><path d="M204 126C214 124 214 136 204 134" fill="none" stroke-width="3.5"/><path d="M170 6H222Q230 6 230 14V26Q230 34 222 34H196L186 43 184 34H170Q162 34 162 26V14Q162 6 170 6Z" fill="#fff" transform="translate(-152 0)"/><path d="M23 20 30 26 41 14" fill="none" stroke="#e0488c"/><path d="M51 20H64" fill="none" stroke="#12a596" stroke-width="6"/></g></svg></div><div class="ix">04</div><h4>Редакции и&nbsp;команды</h4><p>Руковожу командами от 10 человек: нанимаю, ввожу в&nbsp;работу, ставлю ТЗ авторам, дизайнерам и&nbsp;иллюстраторам. Налаживаю процессы, пишу инструкции и&nbsp;шаблоны</p><span class="more-l">Смотреть →</span></a><a class="dolink dc" style="background-color:#ffc59a" href="#tg"><div class="dc-i"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="66" y="18" width="96" height="158" rx="18" fill="#1f1a24" /><rect x="58" y="12" width="96" height="158" rx="18" fill="#fffdf8" /><path d="M58 38V30Q58 12 76 12H136Q154 12 154 30V38Z" fill="#12a596" /><circle cx="76" cy="26" r="6" fill="#fff" stroke-width="3"/><path d="M90 26H128" fill="none" stroke="#fff" stroke-width="5"/><rect x="68" y="50" width="66" height="40" rx="9" fill="#d3efff" stroke-width="3.5"/><path d="M70 86 90 66 104 78 114 70 132 86" fill="none" /><rect x="68" y="98" width="50" height="18" rx="8" fill="#ffd84d" stroke-width="3.5"/><rect x="86" y="124" width="58" height="18" rx="8" fill="#ff9cc8" stroke-width="3.5"/><path d="M62 156H150" fill="none" /><path d="M168 104C182 106 190 98 194 84" fill="none" stroke-dasharray="1 10"/><g transform="translate(198 52) rotate(-6)"><path d="M-42 4 38-32 20 38-4 18Z" fill="#fff" /><path d="M-4 18 38-32-16 12-14 38Z" fill="#ff9cc8" /><path d="M-14 38-4 18" fill="none" /></g><circle cx="30" cy="120" r="17" fill="#fff" /><path d="M30 129C10 116 22 106 30 114 38 106 50 116 30 129Z" fill="#e0488c" stroke-width="3"/></g></svg></div><div class="ix">05</div><h4>Телеграм-каналы и&nbsp;адаптации</h4><p>Веду контент-план, пишу посты, адаптирую статьи для Дзена. Канал про маркетплейсы вырос до 30&nbsp;000 подписчиков за год без рекламы</p><span class="more-l">Смотреть →</span></a><a class="dolink dc" style="background-color:#cdb8ff" href="#ai"><div class="dc-i"><svg viewBox="20 0 160 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#c5b3ff" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#8d6bff" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#8d6bff" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#ffd84d" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#8d6bff" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><rect x="120" y="62" width="50" height="62" rx="6" fill="#fffdf8" /><path d="M130 78H160M130 90H160M130 102H148" fill="none" stroke="#cfc7d3" stroke-width="6"/><circle cx="134" cy="122" r="8" fill="#c5b3ff" /></g></svg></div><div class="ix">06</div><h4>Редакция с&nbsp;ИИ-агентами</h4><p>Настроила ИИ-агентов под задачи редакции: они сверяют факты, находят канцелярит и&nbsp;ошибки, ищут инфоповоды и&nbsp;перепечатки. Каждую правку я&nbsp;утверждаю сама</p><span class="more-l">Смотреть →</span></a></div>
     <div class="clients"><span>Работала с&nbsp;компаниями:</span><b>Яндекс</b><b>Т-Банк</b><b>ВТБ</b><b>Авито</b><b>ТРИНФИКО</b><b>«Педсовет»</b></div>
   </div>
 </section>
 </div>
 <div class="ym">
-<section class="sec alt" id="smi">
-  <div class="glow-teal" style="right:-250px;top:0"></div>
+<section class="sec alt news" id="smi">
   <div class="wrap">
-    <div class="case-head" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end">
-      <div><div class="eyebrow">Кейсы</div><h2>Публикации в&nbsp;СМИ</h2></div>
+    <div class="news-head"><div><div class="eyebrow">Кейсы</div><h2>Публикации <span class="mk">в&nbsp;СМИ</span></h2></div>
+    <div class="news-art" aria-hidden="true"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="42" y="34" width="130" height="130" rx="8" fill="#1f1a24" /><path d="M30 26H164V156H46Q30 156 30 140Z" fill="#fffdf8" /><path d="M164 60H182V142Q182 156 172 156H150" fill="#e8e1ea" /><path d="M46 48H148" fill="none" stroke="#1f1a24" stroke-width="12"/><rect x="46" y="68" width="50" height="42" rx="4" fill="#12a596" /><path d="M48 106 64 88 76 98 84 90 94 102" fill="none" /><path d="M110 74H148M110 90H148M110 106H136" fill="none" stroke="#cfc7d3" stroke-width="6"/><path d="M46 126H148M46 140H120" fill="none" stroke="#cfc7d3" stroke-width="6"/><g transform="translate(190 60) rotate(-16)"><path d="M-34-12-34 14-14 14 26 38V-36L-14-12Z" fill="#e0488c" /><path d="M-14-12V14" fill="none" /><path d="M-26 14-20 42H-6L-10 16" fill="#ffd84d" /><path d="M38-12 50-20M40 4H56M38 18 50 26" fill="none" /></g></g></svg></div><p class="lead">Подбираю издания и&nbsp;UGC-площадки, питчу редакциям, уточняю прайсы, веду документы и&nbsp;редактирую статьи</p></div>
+    <div class="news-grid">
+      <div class="rows">
+        <a class="nrow" href="https://rnd.kommersant.ru/parkplaza-alushta"><span class="nk">«Рыба» · спецпроект</span><b>Коммерсантъ</b><span class="nt">Проект недвижимости попал в&nbsp;спецпроект «Коммерсанта». Вела с&nbsp;нуля: поиск СМИ, питчи, документы, редактура текстов</span><i>↗</i></a>
+        <a class="nrow" href="https://south.vedomosti.ru/press_releases/2025/12/18/pokupat-nedvizhimost-seichas-ili-zhdat-4-prichini-sdelat-eto-do-yanvarya?from=newsline_partner"><span class="nk">«Рыба» · партнёрский материал</span><b>Ведомости</b><span class="nt">«Покупать недвижимость сейчас или ждать». Юг, декабрь 2025</span><i>↗</i></a>
+        <a class="nrow" href="https://www.finversia.ru/about/author_source/a/maksim-vasilev-664"><span class="nk">ТРИНФИКО · колонки эксперта</span><b>Финверсия</b><span class="nt">Экспертные колонки от лица аналитика компании о&nbsp;Pre-IPO и&nbsp;ИИ&#8209;рынке</span><i>↗</i></a>
+        <a class="nrow" href="https://www.e-xecutive.ru/management/practices/2000977-kakie-resheniya-pomogaut-rasti-biznesu"><span class="nk">ТРИНФИКО · деловое медиа</span><b>E-xecutive</b><span class="nt">Статьи для руководителей и&nbsp;собственников бизнеса</span><i>↗</i></a>
+      </div>
+      <div class="clips" aria-hidden="true"><img class="c1" src="/assets/img/ved.jpg" alt=""><img class="c2" src="/assets/img/kom.jpg" alt=""></div>
     </div>
-    <p class="lead">Подбираю издания и&nbsp;UGC-площадки, питчу редакциям, уточняю прайсы, веду документы и&nbsp;редактирую статьи</p>
-<div class="wall">
-  <a class="mast2 hot" href="https://rnd.kommersant.ru/parkplaza-alushta">Коммерсантъ</a><a class="mast2 hot" href="https://south.vedomosti.ru/press_releases/2025/12/18/pokupat-nedvizhimost-seichas-ili-zhdat-4-prichini-sdelat-eto-do-yanvarya?from=newsline_partner">Ведомости</a>
-  <a class="mast2" href="https://www.finversia.ru/about/author_source/a/maksim-vasilev-664">Финверсия</a><a class="mast2" href="https://www.e-xecutive.ru/management/practices/2000977-kakie-resheniya-pomogaut-rasti-biznesu">E-xecutive</a><a class="mast2" href="https://habr.com/ru/companies/trinfico_private/articles/">Хабр</a>
-  <span class="mast2">РБК Компании</span><a class="mast2" href="https://vc.ru/marketing/1767384-bez-hedhantera-hr-i-chaya-s-pechenkami-kak-privlech-v-komandu-50-talantlivyh-sotrudnikov-s-pomoshyu-kontent-marketinga">vc.ru</a><a class="mast2" href="https://pikabu.ru/story/reshila_poschitat_skolko_myi_s_semey_v_mesyats_tratim_na_byitovuyu_khimiyu_12153534">Пикабу</a><a class="mast2" href="https://dtf.ru/flood/3256089-house-flipper-v-realnoi-zhizni-kak-mozhno-udalit-pyatna-kotorye-voobshe-nichem-ne-vyvodyatsya">DTF</a><a class="mast2" href="https://secrets.tbank.ru/profile/116310/">«Бизнес-секреты»</a>
-</div>
-<div class="grid12">
-  <a class="card span-7 m-kom" href="https://rnd.kommersant.ru/parkplaza-alushta"><div class="go">↗</div><span class="tag t">«Рыба» · спецпроект</span><div class="mast-k" style="margin-top:18px;margin-bottom:auto">Коммерсантъ<span>недвижимость юга</span></div><div class="what" style="font-size:20px;font-weight:700">Проект недвижимости попал в&nbsp;спецпроект «Коммерсанта»<small>Вела с&nbsp;нуля: поиск СМИ, питчи, документы, редактура текстов</small></div></a>
-  <a class="card span-5 c-ved" href="https://south.vedomosti.ru/press_releases/2025/12/18/pokupat-nedvizhimost-seichas-ili-zhdat-4-prichini-sdelat-eto-do-yanvarya?from=newsline_partner"><div class="go">↗</div><span class="tag p">«Рыба» · партнёрский материал</span><div class="mast" aria-hidden="true" style="margin-top:18px">Ведомости<span>Юг · декабрь 2025</span></div><div class="head">«Покупать недвижимость сейчас или ждать»</div></a>
-  <a class="card span-6 glowcard-p" href="https://www.finversia.ru/about/author_source/a/maksim-vasilev-664"><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">ТРИНФИКО · колонки эксперта</span><div class="num pink-n" style="font-size:clamp(44px,4.6vw,68px)">Финверсия</div><div class="what">Экспертные колонки от лица аналитика компании о&nbsp;Pre-IPO и&nbsp;ИИ-рынке</div></a>
-  <a class="card span-6" href="https://www.e-xecutive.ru/management/practices/2000977-kakie-resheniya-pomogaut-rasti-biznesu"><div class="go">↗</div><span class="tag t" style="margin-bottom:auto">ТРИНФИКО · деловое медиа</span><div class="num" style="font-size:clamp(44px,4.6vw,68px)">E-xecutive</div><div class="what">Статьи для руководителей и&nbsp;собственников бизнеса</div></a>
-  <div class="card span-7 m-chem"><span class="tag p" style="margin-bottom:auto">«Рыба» · бренд бытовой химии</span><div class="duo" style="margin-right:0;gap:28px 48px"><div><b class="pink-n" style="font-size:clamp(48px,5vw,76px)"><span data-count="8">8</span></b><span style="color:var(--muted)">статей на разных площадках</span></div><div><b class="teal-n" style="font-size:clamp(48px,5vw,76px)"><span data-count="25452">25&nbsp;452</span></b><span style="color:var(--muted)">показа и&nbsp;просмотра у&nbsp;пяти статей</span></div></div><div class="what">Повышали известность бренда, чтобы товар взяли на полки супермаркетов<small>282 комментария под теми же пятью статьями. Площадки: <a href="https://vc.ru/marketplace/1718429-tehnolog-iz-chernobylya-i-moyushee-sredstvo-s-gribami-kak-my-nachali-prodavat-na-marketpleisah-neobychnuyu-bytovuyu-himiyu" style="text-decoration:underline">vc.ru</a>, <a href="https://pikabu.ru/story/reshila_poschitat_skolko_myi_s_semey_v_mesyats_tratim_na_byitovuyu_khimiyu_12153534" style="text-decoration:underline">Пикабу</a>, <a href="https://dtf.ru/flood/3256089-house-flipper-v-realnoi-zhizni-kak-mozhno-udalit-pyatna-kotorye-voobshe-nichem-ne-vyvodyatsya" style="text-decoration:underline">DTF</a>, <a href="https://oborot.ru/articles/kak-vyiti-na-marketpleisy-bytova-chemical-115-i231272.html" style="text-decoration:underline">Oborot.ru</a>, <a href="https://www.news2.ru/story/699224/" style="text-decoration:underline">news2</a>, РБК Компании и&nbsp;ещё одна, под NDA</small></div></div>
-  <a class="card span-5 glowcard-p" href="https://ryba.team/cases/smart-marketing"><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Рыба» · «Разумный маркетинг»</span><div class="num pink-n" style="font-size:clamp(60px,5.6vw,92px);white-space:nowrap">в <span data-count="14">14</span> раз</div><div class="what">окупились три статьи на vc.ru в&nbsp;первый же месяц: они привели агентству клиента на дорогую услугу<small>Менеджмент, редактура, вёрстка</small></div></a>
-</div>
+    <div class="more-press"><a href="https://habr.com/ru/companies/trinfico_private/articles/">Хабр</a><span>РБК Компании</span><a href="https://vc.ru/marketing/1767384-bez-hedhantera-hr-i-chaya-s-pechenkami-kak-privlech-v-komandu-50-talantlivyh-sotrudnikov-s-pomoshyu-kontent-marketinga">vc.ru</a><a href="https://pikabu.ru/story/reshila_poschitat_skolko_myi_s_semey_v_mesyats_tratim_na_byitovuyu_khimiyu_12153534">Пикабу</a><a href="https://dtf.ru/flood/3256089-house-flipper-v-realnoi-zhizni-kak-mozhno-udalit-pyatna-kotorye-voobshe-nichem-ne-vyvodyatsya">DTF</a><a href="https://secrets.tbank.ru/profile/116310/">«Бизнес-секреты»</a></div>
+    <div class="grid12">
+<div class="card span-7 m-chem flat " style="--f:#a5e6de"><div class="stk" aria-hidden="true"><svg viewBox="0 0 150 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M42 84H104Q114 84 114 96V164Q114 172 106 172H40Q32 172 32 164V96Q32 84 42 84Z" fill="#e0488c" /><rect x="44" y="106" width="58" height="42" rx="8" fill="#fffdf8" /><path d="M58 128 68 138 88 116" fill="none" stroke="#12a596" stroke-width="7"/><rect x="58" y="64" width="30" height="20" rx="4" fill="#fffdf8" /><path d="M50 34H96Q104 34 104 44V64H56V54L44 54Q40 54 40 48V42Q40 34 50 34Z" fill="#ffd84d" /><path d="M46 56C44 68 38 72 30 74" fill="none" /><path d="M28 38 14 32M26 46H10M28 54 14 60" fill="none" /><circle cx="130" cy="60" r="9" fill="#fff" stroke-width="3.5"/><circle cx="134" cy="92" r="6" fill="#fff" stroke-width="3.5"/><circle cx="120" cy="36" r="6" fill="#fff" stroke-width="3.5"/></g></svg></div><span class="tag p" style="margin-bottom:auto">«Рыба» · бренд бытовой химии</span><div class="duo" style="margin-right:0;gap:28px 48px"><div><b class="pink-n" style="font-size:clamp(48px,5vw,76px)"><span data-count="8">8</span></b><span style="color:var(--muted)">статей на разных площадках</span></div><div><b class="teal-n" style="font-size:clamp(48px,5vw,76px)"><span data-count="25452">25&nbsp;452</span></b><span style="color:var(--muted)">показа и&nbsp;просмотра у&nbsp;пяти статей</span></div></div><div class="what">Повышали известность бренда, чтобы товар взяли на полки супермаркетов<small>282 комментария под теми же пятью статьями. Площадки: <a href="https://vc.ru/marketplace/1718429-tehnolog-iz-chernobylya-i-moyushee-sredstvo-s-gribami-kak-my-nachali-prodavat-na-marketpleisah-neobychnuyu-bytovuyu-himiyu" style="text-decoration:underline">vc.ru</a>, <a href="https://pikabu.ru/story/reshila_poschitat_skolko_myi_s_semey_v_mesyats_tratim_na_byitovuyu_khimiyu_12153534" style="text-decoration:underline">Пикабу</a>, <a href="https://dtf.ru/flood/3256089-house-flipper-v-realnoi-zhizni-kak-mozhno-udalit-pyatna-kotorye-voobshe-nichem-ne-vyvodyatsya" style="text-decoration:underline">DTF</a>, <a href="https://oborot.ru/articles/kak-vyiti-na-marketpleisy-bytova-chemical-115-i231272.html" style="text-decoration:underline">Oborot.ru</a>, <a href="https://www.news2.ru/story/699224/" style="text-decoration:underline">news2</a>, РБК Компании и&nbsp;ещё одна, под NDA</small></div></div>
+<a class="card span-5  flat " style="--f:#ffb3d3" href="https://ryba.team/cases/smart-marketing"><div class="stk" aria-hidden="true"><svg viewBox="0 0 200 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="20" y="112" width="34" height="52" rx="5" fill="#fff" /><rect x="66" y="84" width="34" height="80" rx="5" fill="#ffd84d" /><rect x="112" y="52" width="34" height="112" rx="5" fill="#12a596" /><path d="M8 166H164" fill="none" /><path d="M14 92 58 58 92 66 158 18" fill="none" stroke="#1f1a24" stroke-width="13"/><path d="M14 92 58 58 92 66 158 18" fill="none" stroke="#e0488c" stroke-width="6"/><path d="M136 12 166 10 162 40Z" fill="#e0488c" /><circle cx="172" cy="120" r="19" fill="#ffd84d" /><path d="M172 109V131M166 114H176Q179 117 176 120H168Q165 123 168 126H178" fill="none" stroke-width="3.5"/></g></svg></div><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Рыба» · «Разумный маркетинг»</span><div class="num pink-n" style="font-size:clamp(60px,5.6vw,92px);white-space:nowrap">в <span data-count="14">14</span> раз</div><div class="what">окупились три статьи на vc.ru в&nbsp;первый же месяц: они привели агентству клиента на дорогую услугу<small>Менеджмент, редактура, вёрстка</small></div></a>
+    </div>
   </div>
 </section>
 </div>
+
 <div class="ym">
-<section class="sec" id="brand">
+<section class="sec dark" id="brand">
   
   <div class="wrap">
     <div class="case-head" style="display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end">
@@ -181,24 +515,20 @@ addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 <div class="grid12">
-  <div class="card span-7 glowcard-t"><span class="tag t" style="margin-bottom:auto">ТРИНФИКО · блог и&nbsp;колонки</span><div class="num teal-n" style="font-size:clamp(34px,3.9vw,56px);line-height:1.08"><a href="https://habr.com/ru/companies/trinfico_private/articles/" style="color:inherit;white-space:nowrap">Хабр</a>, <a href="https://www.finversia.ru/about/author_source/a/maksim-vasilev-664" style="color:inherit;white-space:nowrap">Финверсия</a>, <a href="https://www.e-xecutive.ru/management/practices/2000977-kakie-resheniya-pomogaut-rasti-biznesu" style="color:inherit;white-space:nowrap">E-xecutive</a></div><div class="what">Развиваю контент компании на трёх площадках: блог на Хабре запустила с&nbsp;нуля, для «Финверсии» и&nbsp;E-xecutive готовлю экспертные колонки<small>Pre-IPO, венчурные раунды, ИИ-рынок. Проверяю факты по первоисточникам, согласовываю тексты с&nbsp;аналитиком и&nbsp;юристами</small></div></div>
-  <a class="card c-ym span-5" href="https://ryba.team/cases/yandex-market"><span class="tag t">«Рыба» · Яндекс Маркет</span><div class="dots" style="margin-top:18px" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="go">↗</div><div class="num teal-n"><span data-count="40">40</span> статей</div><div class="what">за месяц для ПромоСтраниц<small>Вела проект, редактировала, написала инструкцию для авторов</small></div></a>
+  <div class="card span-7  flat " style="--f:#ffc59a"><div class="stk" aria-hidden="true"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="38" y="28" width="140" height="98" rx="12" fill="#1f1a24" /><rect x="32" y="22" width="140" height="98" rx="12" fill="#fffdf8" /><rect x="44" y="34" width="116" height="74" rx="5" fill="#fff" stroke-width="3.5"/><path d="M56 48H112" fill="none" stroke="#e0488c" stroke-width="10"/><path d="M56 64H148M56 78H148M56 92H126" fill="none" stroke="#cfc7d3" stroke-width="6"/><path d="M14 126H190L202 146Q202 152 194 152H10Q2 152 2 146Z" fill="#12a596" /><path d="M84 126 90 136H114L120 126" fill="none" /><g transform="translate(212 78) rotate(6)"><path d="M0 40V72M-16 74H16" fill="none" /><path d="M-24 4V14C-24 46 24 46 24 14V4" fill="none" /><rect x="-15" y="-46" width="30" height="72" rx="15" fill="#ffd84d" /><path d="M-15-22H-3M-15-8H-3M-15 6H-3" fill="none" /></g></g></svg></div><span class="tag t" style="margin-bottom:auto">ТРИНФИКО · блог и&nbsp;колонки</span><div class="num teal-n" style="font-size:clamp(34px,3.9vw,56px);line-height:1.08"><a href="https://habr.com/ru/companies/trinfico_private/articles/" style="color:inherit;white-space:nowrap">Хабр</a>, <a href="https://www.finversia.ru/about/author_source/a/maksim-vasilev-664" style="color:inherit;white-space:nowrap">Финверсия</a>, <a href="https://www.e-xecutive.ru/management/practices/2000977-kakie-resheniya-pomogaut-rasti-biznesu" style="color:inherit;white-space:nowrap">E-xecutive</a></div><div class="what">Развиваю контент компании на трёх площадках: блог на Хабре запустила с&nbsp;нуля, для «Финверсии» и&nbsp;E-xecutive готовлю экспертные колонки<small>Pre-IPO, венчурные раунды, ИИ-рынок. Проверяю факты по первоисточникам, согласовываю тексты с&nbsp;аналитиком и&nbsp;юристами</small></div></div>
+  <a class="card c-ym span-5 flat " style="--f:#a5e6de" href="https://ryba.team/cases/yandex-market"><span class="tag t">«Рыба» · Яндекс Маркет</span><div class="dots" style="margin-top:18px" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="go">↗</div><div class="num teal-n"><span data-count="40">40</span> статей</div><div class="what">за месяц для ПромоСтраниц<small>Вела проект, редактировала, написала инструкцию для авторов</small></div></a>
 </div>
 <div style="margin-top:100px;padding:6px 0 6px 28px;border-left:6px solid var(--pink)">
   <h3 style="font-size:clamp(32px,3.4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.05">Бренд-медиа</h3>
   <p style="font-size:19px;line-height:1.5;color:var(--ink2);margin-top:10px">Пишу и&nbsp;редактирую статьи, работаю с&nbsp;авторами как шеф-редактор</p>
 </div>
-<div class="grid12">
-  <a class="card span-4 glowcard-p" href="https://pedsovet.org/"><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Педсовет» · шеф-редактор</span><div class="num pink-n" style="font-size:clamp(38px,3.7vw,54px)">Педсовет</div><div class="what">Онлайн-медиа для педагогов: веду контент-план, работаю с&nbsp;авторами, редактирую и&nbsp;выпускаю статьи</div></a>
-  <a class="card span-4 glowcard-p" href="https://secrets.tbank.ru/profile/116310/"><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Бизнес-секреты» · статьи</span><div class="num pink-n"><span data-count="60" data-suffix="+">60+</span></div><div class="what">статей написала для предпринимателей: интервью и&nbsp;гайды</div></a>
-  <a class="card span-4 experts" href="https://secrets.tinkoff.ru/razvitie/seller-club/"><div class="go">↗</div><span class="tag p">«Бизнес-секреты» · интервью</span><div class="faces" style="margin-top:18px;margin-bottom:auto" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num pink-n"><span data-count="14">14</span></div><div class="what">экспертов в&nbsp;одной статье: с&nbsp;каждым провела интервью и&nbsp;согласовала текст</div></a>
-</div>
-<div class="grid12" style="margin-top:20px">
-  <a class="card span-4 glowcard-p" href="https://ryba.team/cases/luch"><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Рыба» · Росатом</span><div class="num pink-n" style="font-size:clamp(38px,3.7vw,54px)">«Луч»</div><div class="what">Медиа Росатома для жителей атомных городов: редактировала статьи</div></a>
-  <a class="card span-4 glowcard-p" href="https://market.yandex.ru/journal"><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">Яндекс Маркет · журнал</span><div class="num pink-n" style="font-size:clamp(30px,2.9vw,42px);line-height:1.08">Журнал Маркета</div><div class="what">Редактировала статьи для журнала маркетплейса</div></a>
-  <a class="card span-4 glowcard-p" href="https://passportivity.com/"><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Паспортивити» · редактор</span><div class="num pink-n" style="font-size:clamp(30px,2.9vw,42px);line-height:1.08">«Паспортивити»</div><div class="what">Блог иммиграционного сервиса о&nbsp;визах и&nbsp;ВНЖ: редактировала статьи и&nbsp;работала с&nbsp;авторами</div></a>
-</div>
   </div>
+<div class="strip" tabindex="0" aria-label="Бренд-медиа, лента"><a class="card   flat " style="--f:#b9dcff" href="https://pedsovet.org/"><div class="pic" style="background-image:url(/assets/img/ped.jpg)"></div><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Педсовет» · шеф-редактор</span><div class="num pink-n">Педсовет</div><div class="what">Онлайн-медиа для педагогов: веду контент-план, работаю с&nbsp;авторами, редактирую и&nbsp;выпускаю статьи</div></a>
+<a class="card   flat " style="--f:#ffb3d3" href="https://secrets.tbank.ru/profile/116310/"><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Бизнес-секреты» · статьи</span><div class="num xl"><span data-count="60" data-suffix="+">60+</span></div><div class="what">статей написала для предпринимателей: интервью и&nbsp;гайды</div></a>
+<a class="card   flat " style="--f:#a5e6de" href="https://ryba.team/cases/luch"><div class="pic" style="background-image:url(/assets/img/luch-main.jpg)"></div><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Рыба» · Росатом</span><div class="num pink-n">«Луч»</div><div class="what">Медиа Росатома для жителей атомных городов: редактировала статьи</div></a>
+<a class="card  experts flat " style="--f:#cdb8ff" href="https://secrets.tinkoff.ru/razvitie/seller-club/"><div class="go">↗</div><span class="tag p">«Бизнес-секреты» · интервью</span><div class="faces" style="margin-top:18px;margin-bottom:auto" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num pink-n"><span data-count="14">14</span></div><div class="what">экспертов в&nbsp;одной статье: с&nbsp;каждым провела интервью и&nbsp;согласовала текст</div></a>
+<a class="card   flat " style="--f:#ffc59a" href="https://market.yandex.ru/journal"><div class="pic" style="background-image:url(/assets/img/market.svg)"></div><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">Яндекс Маркет · журнал</span><div class="num pink-n">Журнал Маркета</div><div class="what">Редактировала статьи для журнала маркетплейса</div></a>
+<a class="card   flat " style="--f:#ffd84d" href="https://passportivity.com/"><div class="pic" style="background-image:url(/assets/img/pass.svg)"></div><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Паспортивити» · редактор</span><div class="num pink-n">«Паспортивити»</div><div class="what">Блог иммиграционного сервиса о&nbsp;визах и&nbsp;ВНЖ: редактировала статьи и&nbsp;работала с&nbsp;авторами</div></a></div>
 </section>
 </div>
 <div class="ym">
@@ -206,12 +536,12 @@ addEventListener('DOMContentLoaded',()=>{
   <div class="glow-pink" style="right:-250px;top:-200px"></div>
   <div class="wrap">
     <div class="case-head" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end">
-      <div><div class="eyebrow">Кейсы</div><h2>Редакции и&nbsp;команды</h2></div>
+      <div><div class="eyebrow">Кейсы</div><h2>Редакции <span class="mk">и&nbsp;команды</span></h2></div>
     </div>
     <div class="grid12">
-  <a class="card span-5 glowcard-p" href="https://pedsovet.org/"><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Педсовет» · шеф-редактор</span><div class="num pink-n"><span data-count="20" data-suffix="+">20+</span></div><div class="what">материалов в&nbsp;месяц выпускаю с&nbsp;авторами</div></a>
-  <div class="card span-7"><span class="tag t">«Педсовет»</span><div class="head2">Наладила работу контент-отдела с&nbsp;нуля</div><p class="body">Выстроила регулярный выпуск материалов, описала процессы, написала инструкции и&nbsp;шаблоны</p><div class="chips"><span class="lbl">Аудитории:</span><span class="chip">учителя</span><span class="chip">воспитатели</span><span class="chip">психологи</span><span class="chip">логопеды</span><span class="chip">дефектологи</span></div></div>
-  <div class="card span-12"><span class="tag">Как выходит материал</span><div class="pipe pipe6 reveal" style="margin-top:20px">
+  <a class="card span-5  flat " style="--f:#ffb3d3" href="https://pedsovet.org/"><div class="stk" aria-hidden="true"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="28" y="34" width="160" height="124" rx="14" fill="#1f1a24" /><rect x="20" y="26" width="160" height="124" rx="14" fill="#fffdf8" /><path d="M20 56V40Q20 26 34 26H166Q180 26 180 40V56Z" fill="#e0488c" /><path d="M58 16V36M142 16V36" fill="none" /><rect x="34" y="68" width="26" height="26" rx="5" fill="#ffd84d" stroke-width="3.5"/><rect x="70" y="68" width="26" height="26" rx="5" fill="#fff" stroke-width="3.5"/><rect x="106" y="68" width="26" height="26" rx="5" fill="#a5e6de" stroke-width="3.5"/><rect x="142" y="68" width="26" height="26" rx="5" fill="#fff" stroke-width="3.5"/><rect x="34" y="105" width="26" height="26" rx="5" fill="#fff" stroke-width="3.5"/><rect x="70" y="105" width="26" height="26" rx="5" fill="#ff9cc8" stroke-width="3.5"/><rect x="106" y="105" width="26" height="26" rx="5" fill="#fff" stroke-width="3.5"/><rect x="142" y="105" width="26" height="26" rx="5" fill="#ffd84d" stroke-width="3.5"/><path d="M39 81 45 87 55 75M111 81 117 87 127 75" fill="none" /><g transform="translate(202 104) rotate(24)"><path d="M-9-46H9V30L0 50-9 30Z" fill="#ff9d5c" /><path d="M-9 30H9" fill="none" /><path d="M-9-46V-58H9V-46" fill="#ff9cc8" /><path d="M-3 43 0 50 3 43Z" fill="#1f1a24" /></g></g></svg></div><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">«Педсовет» · шеф-редактор</span><div class="num pink-n"><span data-count="20" data-suffix="+">20+</span></div><div class="what">материалов в&nbsp;месяц выпускаю с&nbsp;авторами</div></a>
+  <div class="card span-7 flat " style="--f:#b9dcff"><div class="stk" aria-hidden="true"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><g transform="translate(50 82) scale(1)"><path d="M-37 78C-39 36-24 21 0 21S39 36 37 78Z" fill="#12a596" /><path d="M-22-4C-22-22 22-22 22-4V6C22 18 12 25 0 25S-22 18-22 6Z" fill="#f3c6a0" /><path d="M-23 2C-29-30-6-32 4-28 22-30 27-16 23 2 20-8 14-13 6-13-4-10-14-13-19-9-21-6-22-2-23 2Z" fill="#7a4a2b" /><rect x="-17" y="-3" width="14" height="12" rx="5" fill="none" stroke-width="3"/><rect x="3" y="-3" width="14" height="12" rx="5" fill="none" stroke-width="3"/><path d="M-3 2H3" fill="none" stroke-width="3"/><circle cx="-8" cy="3" r="1.5" fill="#1f1a24" /><circle cx="8" cy="3" r="1.5" fill="#1f1a24" /><path d="M-6 15C-3 18 3 18 6 15" fill="none" stroke-width="3.5"/></g><g transform="translate(190 82) scale(1)"><circle cx="0" cy="-30" r="12" fill="#1f1a24" /><path d="M-37 78C-39 36-24 21 0 21S39 36 37 78Z" fill="#ffd84d" /><path d="M-22-4C-22-22 22-22 22-4V6C22 18 12 25 0 25S-22 18-22 6Z" fill="#c98a5e" /><path d="M-23 4C-28-28 28-28 23 4 20-8 8-12 0-14-8-12-20-8-23 4Z" fill="#1f1a24" /><circle cx="-8" cy="3" r="1.5" fill="#1f1a24" /><circle cx="8" cy="3" r="1.5" fill="#1f1a24" /><path d="M-6 11C-3 15 3 15 6 11" fill="none" stroke-width="3.5"/></g><g transform="translate(120 72) scale(1.12)"><path d="M0-33C-14-36-25-29-27-19-35-13-34-3-31 3-37 9-36 19-30 23-31 32-22 36-15 32H15C22 36 31 32 30 23 36 19 37 9 31 3 34-3 35-13 27-19 25-29 14-36 0-33Z" fill="#ffcf5a" /><path d="M-29 6C-26 9-26 13-28 17M29 6C26 9 26 13 28 17" fill="none" stroke-width="3"/><path d="M-37 78C-39 36-24 21 0 21S39 36 37 78Z" fill="#e0488c" /><path d="M-22-4C-22-22 22-22 22-4V6C22 18 12 25 0 25S-22 18-22 6Z" fill="#ffe0cc" /><path d="M-22 1C-25-22-8-25 2-22 18-24 25-14 22 1 18-7 12-10 5-13-3-6-14-5-22 1Z" fill="#ffcf5a" /><circle cx="-8" cy="3" r="1.5" fill="#1f1a24" /><circle cx="8" cy="3" r="1.5" fill="#1f1a24" /><path d="M-6 11C-3 15 3 15 6 11" fill="none" stroke-width="3.5"/></g><rect x="12" y="140" width="216" height="20" rx="8" fill="#fffdf8" /><path d="M30 160V174M210 160V174" fill="none" stroke-width="7"/><path d="M88 140 82 104Q81 98 88 98H152Q159 98 158 104L152 140Z" fill="#8d6bff" /><circle cx="120" cy="119" r="6" fill="#fffdf8" stroke-width="3.5"/><g transform="translate(46 134) rotate(-6)"><rect x="-22" y="-6" width="44" height="10" rx="3" fill="#fff" stroke-width="3.5"/><rect x="-18" y="-15" width="40" height="9" rx="3" fill="#ff9cc8" stroke-width="3.5"/></g><path d="M182 122H204V134Q204 140 198 140H188Q182 140 182 134Z" fill="#fff" /><path d="M204 126C214 124 214 136 204 134" fill="none" stroke-width="3.5"/><path d="M170 6H222Q230 6 230 14V26Q230 34 222 34H196L186 43 184 34H170Q162 34 162 26V14Q162 6 170 6Z" fill="#fff" transform="translate(-152 0)"/><path d="M23 20 30 26 41 14" fill="none" stroke="#e0488c"/><path d="M51 20H64" fill="none" stroke="#12a596" stroke-width="6"/></g></svg></div><span class="tag t">«Педсовет»</span><div class="head2">Наладила работу контент-отдела с&nbsp;нуля</div><p class="body">Выстроила регулярный выпуск материалов, описала процессы, написала инструкции и&nbsp;шаблоны</p><div class="chips"><span class="lbl">Аудитории:</span><span class="chip">учителя</span><span class="chip">воспитатели</span><span class="chip">психологи</span><span class="chip">логопеды</span><span class="chip">дефектологи</span></div></div>
+  <div class="card span-12 flat " style="--f:#fff"><span class="tag">Как выходит материал</span><div class="pipe pipe6 reveal" style="margin-top:20px">
   <div class="rail"></div>
   <div class="step"><div class="node">01</div><h5>Темы</h5><p>Банк тем, инфоповоды, сезон и&nbsp;продукты партнёров</p></div>
   <div class="step"><div class="node">02</div><h5>Контент-план</h5><p>20–30 материалов на месяц: аудитория, автор, курс партнёра</p></div>
@@ -220,80 +550,82 @@ addEventListener('DOMContentLoaded',()=>{
   <div class="step"><div class="node">05</div><h5>Редактура</h5><p>Смысл, факты, tone of voice, ссылка на курс партнёра</p></div>
   <div class="step"><div class="node">06</div><h5>Публикация</h5><p>Вёрстка и&nbsp;выпуск в&nbsp;WordPress</p></div>
 </div></div>
-  <div class="card span-6 glowcard-t"><span class="tag t" style="margin-bottom:auto">«Рыба» · шеф-редактор</span><div class="num teal-n"><span data-count="10" data-suffix="+">10+</span></div><div class="what">авторов, редакторов и&nbsp;дизайнеров в&nbsp;команде<small>Темы, структуры и&nbsp;ТЗ для авторов, согласование с&nbsp;клиентами, редполитики и&nbsp;контент-гайды</small></div></div>
-  <div class="card span-6"><span class="tag" style="margin-bottom:auto">«Рыба» · инструкции</span><div class="head2" style="font-size:32px">Инструкции для команды</div><ul class="ticklist"><li><span><b>Как писать ПромоСтраницы для Яндекс Маркета.</b> Требования клиента, нюансы текста, картинки. По этой инструкции команда выпустила <a style="display:inline;border:0;padding:0;color:var(--pink);font-weight:700" href="https://ryba.team/cases/yandex-market">40 статей за месяц ↗</a></span></li><li><span><b>Как создавать комиксы в&nbsp;«Рыбе».</b> Пошаговый план, контакты и&nbsp;примеры. Написала по следам <a style="display:inline;border:0;padding:0;color:var(--pink);font-weight:700" href="https://ryba.team/cases/comics-eos">проекта для EOS ↗</a></span></li></ul></div>
+  <div class="card span-6  flat " style="--f:#a5e6de"><div class="stk" aria-hidden="true"><svg viewBox="0 0 170 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><g transform="translate(52 88) rotate(-18) scale(1.25)"><path d="M-9-46H9V30L0 50-9 30Z" fill="#ffd84d" /><path d="M-9 30H9" fill="none" /><path d="M-9-46V-58H9V-46" fill="#ff9cc8" /><path d="M-3 43 0 50 3 43Z" fill="#1f1a24" /></g><g transform="translate(88 82) scale(1.35)"><path d="M-9-46H9V30L0 50-9 30Z" fill="#e0488c" /><path d="M-9 30H9" fill="none" /><path d="M-9-46V-58H9V-46" fill="#ff9cc8" /><path d="M-3 43 0 50 3 43Z" fill="#1f1a24" /></g><g transform="translate(126 88) rotate(18) scale(1.25)"><path d="M-9-46H9V30L0 50-9 30Z" fill="#8d6bff" /><path d="M-9 30H9" fill="none" /><path d="M-9-46V-58H9V-46" fill="#ff9cc8" /><path d="M-3 43 0 50 3 43Z" fill="#1f1a24" /></g><path d="M40 116H136L128 168Q127 174 120 174H56Q49 174 48 168Z" fill="#fffdf8" /><path d="M44 134H132" fill="none" stroke="#12a596" stroke-width="9"/></g></svg></div><span class="tag t" style="margin-bottom:auto">«Рыба» · шеф-редактор</span><div class="num teal-n"><span data-count="10" data-suffix="+">10+</span></div><div class="what">авторов, редакторов и&nbsp;дизайнеров в&nbsp;команде<small>Темы, структуры и&nbsp;ТЗ для авторов, согласование с&nbsp;клиентами, редполитики и&nbsp;контент-гайды</small></div></div>
+  <div class="card span-6 flat " style="--f:#ffd84d"><span class="tag" style="margin-bottom:auto">«Рыба» · инструкции</span><div class="head2" style="font-size:32px">Инструкции для команды</div><ul class="ticklist"><li><span><b>Как писать ПромоСтраницы для Яндекс Маркета.</b> Требования клиента, нюансы текста, картинки. По этой инструкции команда выпустила <a style="display:inline;border:0;padding:0;color:var(--pink);font-weight:700" href="https://ryba.team/cases/yandex-market">40 статей за <span class="nob">месяц&nbsp;↗</span></a></span></li><li><span><b>Как создавать комиксы в&nbsp;«Рыбе».</b> Пошаговый план, контакты и&nbsp;примеры. Написала по следам <a style="display:inline;border:0;padding:0;color:var(--pink);font-weight:700" href="https://ryba.team/cases/comics-eos">проекта для <span class="nob">EOS&nbsp;↗</span></a></span></li></ul></div>
 </div>
   </div>
 </section>
 </div>
 <div class="ym">
-<section class="sec" id="tg">
-  <div class="glow-teal" style="left:-250px;top:0"></div>
-  <div class="wrap">
-    <div class="case-head" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end">
-      <div><div class="eyebrow">Кейсы</div><h2>Телеграм-каналы</h2></div>
+<section class="sec tgsec dark" id="tg">
+  <div class="wrap tg-grid">
+    <div class="tg-left">
+      <div class="eyebrow">Кейсы</div><h2>Телеграм-каналы</h2>
+      <a class="tg-num" href="https://t.me/bs_marketplace"><b><span data-count="30000">30&nbsp;000</span></b><span>подписчиков канала «Бизнес-секретов» про маркетплейсы за год, без платного продвижения</span><small>Контент-план, посты, работа с&nbsp;авторами как шеф-редактор</small></a>
+      <div class="tg-ped"><h5>Статья <span class="pink-n">→</span> пост</h5><p>Большие материалы «Педсовета» превращаем в&nbsp;короткие посты: автор пишет, я&nbsp;редактирую и&nbsp;планирую публикацию</p></div>
+      <div class="tg-links"><a href="https://t.me/bs_marketplace/1538">Дайджест новостей <span class="nob">маркетплейсов&nbsp;↗</span></a><a href="https://t.me/bs_marketplace/1531">Подборка подкастов с&nbsp;<span class="nob">предпринимателями&nbsp;↗</span></a><a href="https://pedsovet.org/article/5-trudnostej-v-rabote-vospitatela-detskogo-sada">Статья о&nbsp;родителях в&nbsp;детском <span class="nob">саду&nbsp;↗</span></a><a href="https://t.me/pedsovet">Весь канал <span class="nob">«Педсовета»&nbsp;↗</span></a></div>
     </div>
-    <div class="grid12"><a class="card span-12 tg" href="https://t.me/bs_marketplace"><div class="go">↗</div><span class="tag t">«Бизнес-секреты» · Telegram</span><div class="plane" style="margin-top:18px;margin-bottom:auto" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="#06302c"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.8.1 2.1l4.7 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.9 3.6c.8.6 1.9.1 2.1-.8L23 4.9c.2-1-.7-1.8-1.5-1.4Zm-3.3 4.1-8.4 7.6-.3 3.3-1.4-4.4 9.7-6.9c.4-.3.7.2.4.4Z"/></svg></div><div class="num teal-n"><span data-count="30000">30&nbsp;000</span></div><div class="what">подписчиков канала «Бизнес-секретов» про маркетплейсы за год, без платного продвижения<small>Контент-план, посты, работа с&nbsp;авторами как шеф-редактор</small></div></a></div>
-<div class="fmt" style="grid-template-columns:repeat(2,1fr);margin-top:18px">
-  <div class="card"><h5>«Бизнес-секреты»</h5><div class="k">Посты для канала о&nbsp;маркетплейсах</div><ul>
-      <li><a href="https://t.me/bs_marketplace/1729">Что можно продавать самозанятому <span>↗</span></a></li>
-      <li><a href="https://t.me/bs_marketplace/1538">Дайджест новостей маркетплейсов <span>↗</span></a></li>
-      <li><a href="https://t.me/bs_marketplace/1537">Пост о&nbsp;фильме «Джой» <span>↗</span></a></li>
-      <li><a href="https://t.me/bs_marketplace/1531">Подборка подкастов с&nbsp;предпринимателями <span>↗</span></a></li></ul></div>
-  <div class="card glowcard-p"><h5>«Педсовет»</h5><div class="k">Телеграм-канал медиа для педагогов</div>
-    <div class="head2" style="font-size:clamp(28px,2.6vw,38px)">Статья <span class="pink-n">→</span> пост</div><p class="body">Большие материалы с&nbsp;сайта превращаем в&nbsp;короткие посты: автор пишет, я&nbsp;редактирую и&nbsp;планирую публикацию</p>
-    <ul><li><a href="https://t.me/pedsovet/3350">Пост о&nbsp;родителях в&nbsp;детском саду <span>↗</span></a></li><li><a href="https://pedsovet.org/article/5-trudnostej-v-rabote-vospitatela-detskogo-sada">Статья, из которой он сделан <span>↗</span></a></li><li><a href="https://t.me/pedsovet">Весь канал «Педсовета» <span>↗</span></a></li></ul></div>
-</div>
+    <div class="phones">
+      <div class="phone reveal"><div class="ph-top"><i class="ava t">БС</i><div><b>«Бизнес-секреты»</b><span>канал о&nbsp;маркетплейсах</span></div></div>
+        <div class="ph-body">
+          <a class="msg" href="https://t.me/bs_marketplace/1537"><img src="/assets/img/tg-joy.jpg" alt="Обложка поста: Как продавать товар, чтобы его раскупили за 20 минут"><b>Как продавать товар, чтобы его раскупили за 20 минут</b><p>Например, как Дженнифер Лоуренс в&nbsp;роли Джой в&nbsp;одноименном фильме.</p><div class="re"><span>❤ 26</span><span>👍 11</span><span>🔥 5</span><em>4,57K</em></div></a>
+          <a class="msg" href="https://t.me/bs_marketplace/1729"><img src="/assets/img/tg-samo.jpg" alt="Карточка поста: Что можно продавать самозанятому"><b>Чем могут торговать самозанятые</b><div class="re"><span>👍 19</span><span>❤ 7</span><em>4,3K</em></div></a>
+        </div></div>
+      <div class="phone two reveal"><div class="ph-top"><i class="ava p">П</i><div><b>«Педсовет»</b><span>канал для педагогов</span></div></div>
+        <div class="ph-body">
+          <a class="msg" href="https://t.me/pedsovet/3350"><img src="/assets/img/tg-ped.jpg" alt="Иллюстрация к посту о работе воспитателя"><b>Самое сложное в&nbsp;работе воспитателя&nbsp;— не дети, а&nbsp;их родители</b><p>Воспитательница как-то сказала детям на прогулке: «Не ползайте в&nbsp;кустах, зацепитесь капюшоном и&nbsp;повиснете». На следующий день к&nbsp;ней пришла возмущенная мама: ребенок дома пересказал это по-своему, и&nbsp;вышло, что педагог угрожала подвесить его за капюшон.</p><div class="re"><span>❤ 5</span><span>👍 4</span><span>👏 1</span><em>370</em></div></a>
+        </div></div>
+    </div>
   </div>
 </section>
 </div>
+
 <div class="ym">
 <section class="sec alt" id="formats">
-  
   <div class="wrap">
-    <div class="case-head" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end">
-      <div><div class="eyebrow">Кейсы</div><h2>Нестандартные форматы</h2></div>
-    </div>
+    <div class="eyebrow">Кейсы</div><h2>Нестандартные <span class="mk">форматы</span></h2>
     <div class="grid12">
-  <a class="card c-eos span-4" href="https://ryba.team/cases/comics-eos"><span class="tag p">«Рыба» · комикс</span><div class="bubble" style="margin-top:18px" aria-hidden="true">Выпуск №&nbsp;6!</div><div class="go">↗</div><div class="num pink-n"><span data-count="6">6</span></div><div class="what">выпусков комикса для коллекторского агентства EOS<small>Каждый выпуск рассказывает об одной услуге</small></div></a>
-  <a class="card c-cards span-4" href="https://ryba.team/cases/online-store-lassie"><span class="tag t">«Рыба» · e-commerce</span><div class="stack" style="margin-top:22px" aria-hidden="true"><i></i><i></i><i></i></div><div class="go">↗</div><div class="num teal-n"><span data-count="400" data-suffix="+">400+</span></div><div class="what">карточек товара для Lassie<small>Потом бренд вернулся и&nbsp;заказал ещё столько же</small></div></a>
-  <div class="span-4" style="display:flex"><div class="card" style="flex:1"><span class="tag p">«Бизнес-секреты» · адаптации</span><h5 style="margin-top:6px">Дзен</h5><div class="k">Адаптировала статьи «Бизнес-секретов» для Дзена</div>
+      <a class="card span-12 comic" href="https://ryba.team/cases/comics-eos"><div class="comic-t"><span class="tag">«Рыба» · комикс</span><div class="num"><span data-count="6">6</span></div><div class="what">выпусков комикса для коллекторского агентства EOS<small>Каждый выпуск рассказывает об одной услуге</small></div></div>
+        <div class="covers"><img src="/assets/img/eos-3.jpg" alt="Обложка выпуска 3"><img src="/assets/img/eos-5.jpg" alt="Обложка выпуска 5: Волшебная кнопка от ЭОС"><img src="/assets/img/eos-6.jpg" alt="Обложка выпуска 6: Калькулятор для взрослых"></div><div class="go">↗</div></a>
+<a class="card span-8 lassie flat " style="--f:#b9dcff" href="https://ryba.team/cases/online-store-lassie"><div class="las-t"><span class="tag t">«Рыба» · e-commerce</span><div class="num teal-n"><span data-count="400" data-suffix="+">400+</span></div><div class="what">карточек товара для Lassie<small>Потом бренд вернулся и&nbsp;заказал ещё столько же</small></div></div><div class="deck" aria-hidden="true"><span class="pc pc1"><span class="pc-i" style="background:#ffe9b0"><svg viewBox="0 0 160 170"><g stroke="#1f1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M46 26H114L124 154H90L80 70 70 154H36Z" fill="#b98352"/><path d="M46 26H114L115 42H45Z" fill="#8a5a33"/><path d="M50 58C58 60 64 54 64 42M110 58C102 60 96 54 96 42" fill="none"/><path d="M37 142H71M89 142H123"/><path d="M80 42V70"/></g><g fill="#5b3820"><ellipse cx="54" cy="100" rx="7" ry="10" transform="rotate(20 54 100)"/><ellipse cx="106" cy="108" rx="7" ry="10" transform="rotate(-20 106 108)"/></g><g stroke="#e8c39b" stroke-width="2.5" fill="none"><path d="M57 92 51 108M103 100 109 116"/></g></svg></span><strong>Брюки Kahville</strong></span><span class="pc pc2"><span class="pc-i" style="background:#d3efff"><svg viewBox="0 0 160 170"><g stroke="#1f1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M54 48 22 98 40 110 54 88V158H76L80 122 84 158H106V88L120 110 138 98 106 48Z" fill="#e0488c"/><path d="M52 50C44 8 116 8 108 50 94 62 66 62 52 50Z" fill="#ee6fa8"/><path d="M62 44C60 22 100 22 98 44 90 52 70 52 62 44Z" fill="#fff"/><path d="M80 58V118" /><path d="M54 96H106" stroke="#ffd84d" stroke-width="6"/><path d="M52 158H78V166H50ZM82 158H108L110 166H82Z" fill="#1f1a24"/></g></svg></span><strong>Комбинезон Aapua</strong></span><span class="pc pc3"><span class="pc-i" style="background:#ffd6e7"><svg viewBox="0 0 160 170"><g stroke="#1f1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 50 16 124 40 134 50 112V148H110V112L120 134 144 124 110 50Z" fill="#12a596"/><path d="M54 52C46 12 114 12 106 52 92 62 68 62 54 52Z" fill="#0a7d73"/><path d="M80 58V148"/><path d="M50 100H110" stroke="#fff" stroke-width="7"/><path d="M58 118H72M88 118H102"/><path d="M19 117 43 127M141 117 117 127"/></g></svg></span><strong>Куртка Yrjo</strong></span></div><div class="go">↗</div></a>
+  <div class="span-4" style="display:flex"><div class="card flat" style="--f:#cdb8ff" style="flex:1"><span class="tag p">«Бизнес-секреты» · адаптации</span><h5 style="margin-top:6px">Дзен</h5><div class="k">Адаптировала статьи «Бизнес-секретов» для Дзена</div>
   <ul><li><a href="https://dzen.ru/a/ZJrh_NPtw1fO3n2H">Скрипты продаж за пять шагов <span>↗</span></a></li>
   <li><a href="https://dzen.ru/a/ZIlY3_0G8l78nT5A">Как онлайн-чеки увеличат продажи <span>↗</span></a></li>
   <li><a href="https://dzen.ru/a/ZHhimKje_w8xib6K">Чат-бот для бизнеса за 6 шагов <span>↗</span></a></li></ul></div></div>
-</div>
+    </div>
   </div>
 </section>
 </div>
+
 <div class="ym">
-<section class="ai" id="ai">
+<section class="ai dark" id="ai">
   <div class="wrap">
     <div class="eyebrow">Как я&nbsp;работаю с&nbsp;ИИ</div>
     <h2 style="font-size:clamp(44px,5.6vw,82px);font-weight:800;letter-spacing:-.035em;line-height:.95;margin-top:18px">Редакция <em>с&nbsp;ИИ-агентами</em></h2>
     <p class="lead">Работаю с&nbsp;ИИ-агентами в&nbsp;Claude Code, Codex и&nbsp;Antigravity. Они берут на себя проверки и&nbsp;рутину, решения остаются за мной: каждую правку я&nbsp;утверждаю сама. Этот сайт-портфолио я&nbsp;тоже сделала целиком с&nbsp;ИИ&nbsp;— от структуры до вёрстки</p>
     <div class="conv reveal">
-      <div class="st"><b>01</b><h5>Фактчек</h5><p>Агент сверяет каждую цифру, цитату и&nbsp;закон с&nbsp;первоисточником</p></div>
-      <div class="st"><b>02</b><h5>Чистка ИИ-маркеров</h5><p>Находит канцелярит и&nbsp;шаблоны нейросетей</p></div>
-      <div class="st"><b>03</b><h5>Смысловая редактура</h5><p>Логика, структура, голос автора</p></div>
-      <div class="st"><b>04</b><h5>GEO-проверка</h5><p>Найдут ли текст поиск и&nbsp;нейросети</p></div>
-      <div class="st"><b>05</b><h5>Корректура</h5><p>Орфография и&nbsp;пунктуация по норме</p></div>
-      <div class="st"><b>06</b><h5>Типографика</h5><p>Кавычки, тире, неразрывные пробелы</p></div>
+      <div class="st"><div class="rob"><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#ff9cc8" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#e0488c" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#e0488c" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#ffd84d" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#ff9cc8" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#ff9cc8" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#e0488c" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M70 56V60M98 56V60M80 69H90" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><path d="M140 118 146 92" fill="none" /><circle cx="150" cy="70" r="22" fill="#d3efff" /><path d="M140 66C142 60 146 57 152 57" fill="none" stroke="#fff"/><circle cx="138" cy="122" r="8" fill="#ff9cc8" /></g></svg></div><b>01</b><h5>Фактчек</h5><p>Агент сверяет каждую цифру, цитату и&nbsp;закон с&nbsp;первоисточником</p></div>
+      <div class="st"><div class="rob"><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#7fd8cc" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#12a596" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#12a596" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#e0488c" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#7fd8cc" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#7fd8cc" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#12a596" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><path d="M138 60V140" fill="none" stroke-width="7"/><path d="M124 140H152L160 172H116Z" fill="#ffd84d" /><path d="M130 158V171M138 156V171M146 158V171" fill="none" /><circle cx="138" cy="122" r="8" fill="#7fd8cc" /></g></svg></div><b>02</b><h5>Чистка ИИ-маркеров</h5><p>Находит канцелярит и&nbsp;шаблоны нейросетей</p></div>
+      <div class="st"><div class="rob"><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#ffeca3" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#ffd84d" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#ffd84d" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#e0488c" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#ffeca3" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#ffeca3" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#ffd84d" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M61 58H71M94 55V61M74 69H86" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><g transform="translate(146 88) rotate(12)"><path d="M-9-46H9V30L0 50-9 30Z" fill="#ff9d5c" /><path d="M-9 30H9" fill="none" /><path d="M-9-46V-58H9V-46" fill="#ff9cc8" /><path d="M-3 43 0 50 3 43Z" fill="#1f1a24" /></g><circle cx="138" cy="122" r="8" fill="#ffeca3" /></g></svg></div><b>03</b><h5>Смысловая редактура</h5><p>Логика, структура, голос автора</p></div>
+      <div class="st"><div class="rob"><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#c5b3ff" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#8d6bff" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#8d6bff" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#ffd84d" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#8d6bff" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M70 56V60M98 56V60M80 69H90" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><circle cx="150" cy="86" r="26" fill="#fffdf8" /><path d="M150 86 160 70 154 90 140 102 146 82Z" fill="#e0488c" stroke-width="3"/><path d="M150 60V64M150 108V112M124 86H128M172 86H176" fill="none" stroke-width="3"/><circle cx="138" cy="122" r="8" fill="#c5b3ff" /></g></svg></div><b>04</b><h5>GEO-проверка</h5><p>Найдут ли текст поиск и&nbsp;нейросети</p></div>
+      <div class="st"><div class="rob"><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#ffd0ae" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#ff9d5c" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#ff9d5c" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#12a596" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#ffd0ae" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#ffd0ae" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#ff9d5c" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><rect x="118" y="50" width="58" height="58" rx="8" fill="#fffdf8" /><path d="M130 80 142 92 164 64" fill="none" stroke="#e0488c" stroke-width="8"/><circle cx="138" cy="122" r="8" fill="#ffd0ae" /></g></svg></div><b>05</b><h5>Корректура</h5><p>Орфография и&nbsp;пунктуация по норме</p></div>
+      <div class="st"><div class="rob"><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#b9dcff" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#4aa8ff" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#4aa8ff" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#e0488c" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#b9dcff" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#b9dcff" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#4aa8ff" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M66 56V60M94 56V60M74 68H86" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><rect x="116" y="54" width="62" height="48" rx="12" fill="#fffdf8" /><path d="M142 66 130 78 142 90M160 66 148 78 160 90" fill="none" stroke="#e0488c" stroke-width="6"/><circle cx="138" cy="122" r="8" fill="#b9dcff" /></g></svg></div><b>06</b><h5>Типографика</h5><p>Кавычки, тире, неразрывные пробелы</p></div>
     </div>
     <div class="tools">
-      <div class="card glowcard-t"><span class="tag t" style="margin-bottom:auto">Поиск тем</span><div class="head2">Радар инфоповодов</div><p class="body">Агент обходит источники по клиенту и&nbsp;готовит отчёт со свежими поводами для контента</p></div>
-      <div class="card"><span class="tag" style="margin-bottom:auto">Аналитика</span><div class="head2">Мониторинг перепечаток</div><p class="body">Находит сайты, которые перепечатали наши статьи, и&nbsp;ведёт реестр публикаций</p></div>
-      <div class="card glowcard-p"><span class="tag p" style="margin-bottom:auto">Качество</span><div class="head2">Парное письмо</div><p class="body">Один ИИ пишет черновик, второй проверяет. Я&nbsp;читаю текст после двух раундов правок</p></div>
-      <div class="card"><span class="tag" style="margin-bottom:auto">Контент-план</span><div class="head2">Темы у&nbsp;конкурентов</div><p class="body">Обход медиа конкурентов и&nbsp;подборка возможных тем под контент-план</p></div>
-      <div class="card glowcard-t"><span class="tag t" style="margin-bottom:auto">Созвоны</span><div class="head2">Саммари встреч и&nbsp;задачи</div><p class="body">Из записи созвона агент собирает саммари и&nbsp;решения, а&nbsp;задачи со сроками сразу заносит в&nbsp;план работы</p></div>
-      <div class="card"><span class="tag" style="margin-bottom:auto">Документы</span><div class="head2">Работа в&nbsp;Google Docs</div><p class="body">Правки вносятся прямо в&nbsp;документ или таблицу, комментарии и&nbsp;выделения сохраняются</p></div>
+      <div class="card glowcard-t"><div class="ti" style="background:#ffd84d"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f1a24" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" /><circle cx="32" cy="32" r="11" fill="#a5e6de" /><path d="M32 32 47 17" fill="none" /><path d="M32 32 52 24 47 17Z" fill="#e0488c" /><circle cx="22" cy="40" r="3" fill="#e0488c" stroke-width="2"/></g></svg></div><span class="tag t" style="margin-bottom:auto">Поиск тем</span><div class="head2">Радар инфоповодов</div><p class="body">Агент обходит источники по клиенту и&nbsp;готовит отчёт со свежими поводами для контента</p></div>
+      <div class="card"><div class="ti" style="background:#a5e6de"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f1a24" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="22" y="10" width="30" height="38" rx="5" fill="#fffdf8" /><rect x="12" y="18" width="30" height="38" rx="5" fill="#fff" /><path d="M19 28H35M19 36H35M19 44H29" fill="none" stroke="#12a596" stroke-width="4"/></g></svg></div><span class="tag" style="margin-bottom:auto">Аналитика</span><div class="head2">Мониторинг перепечаток</div><p class="body">Находит сайты, которые перепечатали наши статьи, и&nbsp;ведёт реестр публикаций</p></div>
+      <div class="card glowcard-p"><div class="ti" style="background:#ff9cc8"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f1a24" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><g transform="translate(22 34) scale(.5) rotate(20)"><path d="M-12-46H12V26L0 50-12 26Z" fill="#ffd84d" stroke-width="7"/></g><g transform="translate(43 34) scale(.5) rotate(-20)"><path d="M-12-46H12V26L0 50-12 26Z" fill="#8d6bff" stroke-width="7"/></g></g></svg></div><span class="tag p" style="margin-bottom:auto">Качество</span><div class="head2">Парное письмо</div><p class="body">Один ИИ пишет черновик, второй проверяет. Я&nbsp;читаю текст после двух раундов правок</p></div>
+      <div class="card"><div class="ti" style="background:#cdb8ff"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f1a24" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M22 44C10 34 14 10 32 10S54 34 42 44V50H22Z" fill="#ffd84d" /><path d="M25 57H39M27 32 32 38 37 32" fill="none" /></g></svg></div><span class="tag" style="margin-bottom:auto">Контент-план</span><div class="head2">Темы у&nbsp;конкурентов</div><p class="body">Обход медиа конкурентов и&nbsp;подборка возможных тем под контент-план</p></div>
+      <div class="card glowcard-t"><div class="ti" style="background:#b9dcff"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f1a24" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="24" y="8" width="16" height="30" rx="8" fill="#e0488c" /><path d="M15 28C15 50 49 50 49 28M32 45V56M22 56H42" fill="none" /></g></svg></div><span class="tag t" style="margin-bottom:auto">Созвоны</span><div class="head2">Саммари встреч и&nbsp;задачи</div><p class="body">Из записи созвона агент собирает саммари и&nbsp;решения, а&nbsp;задачи со сроками сразу заносит в&nbsp;план работы</p></div>
+      <div class="card"><div class="ti" style="background:#ffc59a"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f1a24" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M14 8H38L50 20V56H14Z" fill="#fffdf8" /><path d="M38 8V20H50" fill="none" /><path d="M21 30H43M21 38H43M21 46H33" fill="none" stroke="#4aa8ff" stroke-width="4"/></g></svg></div><span class="tag" style="margin-bottom:auto">Документы</span><div class="head2">Работа в&nbsp;Google Docs</div><p class="body">Правки вносятся прямо в&nbsp;документ или таблицу, комментарии и&nbsp;выделения сохраняются</p></div>
     </div>
     <div class="why">
-      <div class="card glowcard-p"><div class="head2">Что это даёт компании</div><ul>
+      <div class="card  flat " style="--f:#a5e6de"><div class="head2">Что это даёт компании</div><ul>
         <li>Факты сверены с&nbsp;источниками до согласования с&nbsp;экспертами и&nbsp;юристами</li>
         <li>Правила редполитики и&nbsp;tone of voice зашиты в&nbsp;инструменты и&nbsp;действуют в&nbsp;каждом тексте</li>
         <li>Время редактора уходит на смысл и&nbsp;согласования, рутину берут агенты</li>
         <li>Проверки настраиваются под вашу редполитику, площадки и&nbsp;процессы</li></ul></div>
-      <div class="card"><div class="head2">Что остаётся за мной</div><ul>
+      <div class="card flat " style="--f:#ffd84d"><div class="head2">Что остаётся за мной</div><ul>
         <li>Тема, подача и&nbsp;структура текста</li><li>Финальное решение по каждой правке</li><li>Работа с&nbsp;экспертами, клиентом и&nbsp;редакциями</li></ul>
         <a class="link" style="margin-top:22px" href="/ai">Как устроена моя ИИ-редакция <span class="arr">→</span></a></div>
     </div>
@@ -305,14 +637,14 @@ addEventListener('DOMContentLoaded',()=>{
   <div>
     <div class="eyebrow">Контакты</div>
     <h2 style="margin-top:20px">Расскажите о&nbsp;своей задаче, <em>и&nbsp;я&nbsp;предложу, с&nbsp;чего начать</em></h2>
-    <p class="note"><a href="/resume">Резюме</a> · <a href="https://ktostudent.ru/yana_mizgiryova/">Интервью со мной в&nbsp;журнале «Кто студент» ↗</a></p>
+    <p class="note"><a href="/resume">Резюме</a> · <a href="https://ktostudent.ru/yana_mizgiryova/">Интервью со мной в&nbsp;журнале «Кто <span class="nob">студент»&nbsp;↗</span></a></p>
   </div>
-  <div class="clist">
+  <div class="clist"><div class="ct-art" aria-hidden="true"><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#ff9cc8" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#e0488c" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#e0488c" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#ffd84d" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#ff9cc8" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#ff9cc8" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#e0488c" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M70 56V60M98 56V60M80 69H90" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><path d="M140 118 146 92" fill="none" /><circle cx="150" cy="70" r="22" fill="#d3efff" /><path d="M140 66C142 60 146 57 152 57" fill="none" stroke="#fff"/><circle cx="138" cy="122" r="8" fill="#ff9cc8" /></g></svg><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="66" y="18" width="96" height="158" rx="18" fill="#1f1a24" /><rect x="58" y="12" width="96" height="158" rx="18" fill="#fffdf8" /><path d="M58 38V30Q58 12 76 12H136Q154 12 154 30V38Z" fill="#12a596" /><circle cx="76" cy="26" r="6" fill="#fff" stroke-width="3"/><path d="M90 26H128" fill="none" stroke="#fff" stroke-width="5"/><rect x="68" y="50" width="66" height="40" rx="9" fill="#d3efff" stroke-width="3.5"/><path d="M70 86 90 66 104 78 114 70 132 86" fill="none" /><rect x="68" y="98" width="50" height="18" rx="8" fill="#ffd84d" stroke-width="3.5"/><rect x="86" y="124" width="58" height="18" rx="8" fill="#ff9cc8" stroke-width="3.5"/><path d="M62 156H150" fill="none" /><path d="M168 104C182 106 190 98 194 84" fill="none" stroke-dasharray="1 10"/><g transform="translate(198 52) rotate(-6)"><path d="M-42 4 38-32 20 38-4 18Z" fill="#fff" /><path d="M-4 18 38-32-16 12-14 38Z" fill="#ff9cc8" /><path d="M-14 38-4 18" fill="none" /></g><circle cx="30" cy="120" r="17" fill="#fff" /><path d="M30 129C10 116 22 106 30 114 38 106 50 116 30 129Z" fill="#e0488c" stroke-width="3"/></g></svg><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#ffeca3" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#ffd84d" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#ffd84d" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#e0488c" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#ffeca3" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#ffeca3" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#ffd84d" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M61 58H71M94 55V61M74 69H86" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><g transform="translate(146 88) rotate(12)"><path d="M-9-46H9V30L0 50-9 30Z" fill="#ff9d5c" /><path d="M-9 30H9" fill="none" /><path d="M-9-46V-58H9V-46" fill="#ff9cc8" /><path d="M-3 43 0 50 3 43Z" fill="#1f1a24" /></g><circle cx="138" cy="122" r="8" fill="#ffeca3" /></g></svg></div>
     <a class="main" href="https://t.me/yanamizgireva"><span>Telegram</span><span>↗</span></a>
     <a href="mailto:yanamizg@gmail.com"><span>Почта</span><span>↗</span></a>
     <a href="https://wa.me/79379836631"><span>WhatsApp</span><span>↗</span></a>
   </div>
 </div></section>
 <footer><div class="wrap">© 2026 Яна Мизгирёва · <a href="/companies">по компаниям</a> · <a href="/">по задачам</a> · <a href="/resume">резюме</a></div></footer>
-</div></div></body>
+</div><div class="ym floatbox"><a class="floatcta" href="https://t.me/yanamizgireva"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 3.2 2.9 10.5c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.7 3.5c.7.5 1.7.1 1.9-.8L23 4.5c.2-1-.6-1.7-1.4-1.3ZM9.6 13.8l8.3-6.6-6.6 7.9-.3 3-1.4-4.3Z"/></svg><span>Написать в&nbsp;Telegram</span></a></div></div></body>
 </html>
