@@ -706,5 +706,5 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
   <span>Сайт использует cookie и&nbsp;Яндекс Метрику для анализа посещаемости. Подробнее&nbsp;— в&nbsp;<a href="/privacy/">политике конфиденциальности</a>.</span>
   <button type="button" id="ymCkOk">Ок</button>
 </div>
-<script>(function(){try{if(!localStorage.getItem('ym_cookie_ok')){var b=document.getElementById('ymCk');if(b){b.classList.add('show');document.getElementById('ymCkOk').onclick=function(){localStorage.setItem('ym_cookie_ok','1');b.classList.remove('show');};}}}catch(e){}})();</script></body>
+<script>(function(){try{if(!localStorage.getItem('ym_cookie_ok')){var b=document.getElementById('ymCk');if(b){b.classList.add('show');document.getElementById('ymCkOk').onclick=function(){localStorage.setItem('ym_cookie_ok','1');b.classList.remove('show');var c=document.getElementById('ymCons');if(c)c.classList.remove('above-ck');};}}}catch(e){}})();</script></body>
 </html>
