@@ -566,6 +566,17 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .ai-faq .faqgrid .card{min-height:0;gap:12px;justify-content:flex-start;padding:28px 30px}
 #allrecords .ym .ai-faq .faqgrid h3.head2{margin:0;font-size:23px;line-height:1.25;letter-spacing:-.02em}
 #allrecords .ym .ai-faq .faqgrid p.body{margin:0;color:#2d2633}
+/* Читабельные блоки и 2-колоночные карточки внутри статей /blog/<slug>/ */
+#allrecords .ym .aip .prose{max-width:820px;margin-top:26px;display:grid;gap:18px}
+#allrecords .ym .aip .dark .prose p{color:#e6deeb;margin:0}
+#allrecords .ym .aip .lite .prose p{color:#2d2633;margin:0}
+#allrecords .ym .aip .lite .prose a{color:#1f1a24;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#allrecords .ym .aip .dark .prose a{color:#ffd84d;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#allrecords .ym .aip .bgrid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+#allrecords .ym .aip .bgrid-2 .card{min-height:0;padding:28px 30px;gap:12px;justify-content:flex-start}
+#allrecords .ym .aip .bgrid-2 .head2{margin:0;font-size:24px;line-height:1.22}
+#allrecords .ym .aip .bgrid-2 .body{margin:0;color:#2d2633}
+@media (max-width:900px){#allrecords .ym .aip .bgrid-2{grid-template-columns:minmax(0,1fr)}}
 /* Блог /blog/ */
 #allrecords .ym .blog-top .wrap{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr)}
 #allrecords .ym .blog-hero-art{position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,#a5e6de;border:4px solid #1f1a24;border-radius:40px;box-shadow:12px 12px 0 #1f1a24;padding:32px 26px}
@@ -654,28 +665,47 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
   <div class="wrap"><h2>Зачем свой сайт вместо гуглдока</h2><div class="cols"><p>Четыре года моё портфолио жило в&nbsp;гуглдоках, а&nbsp;в&nbsp;январе 2026-го раздвоилось на два файла: отдельно кейсы и&nbsp;отдельно резюме. Когда захотелось выходить в&nbsp;инфополе и&nbsp;сделать личный проект с&nbsp;ИИ-агентами, текстовые документы стали тесными.</p>
 <p>Сначала я&nbsp;протестировала Тильду с&nbsp;её MCP-сервером, но на бесплатном тарифе отключаются кастомные HTML-блоки и&nbsp;нельзя подключить свой домен, а&nbsp;базовый тариф стоит 6&nbsp;000&nbsp;₽ в&nbsp;год. Статический сайт на GitHub Pages оказался бесплатным, гибким для SEO и&nbsp;обошёлся ровно в&nbsp;169&nbsp;₽ за домен в&nbsp;зоне .ru на первый год.</p></div></div>
 </section><section class="ai dark">
-  <div class="wrap"><h2>Четыре этапа сборки <span class="ye">без кода руками</span></h2><p class="lead">Весь путь от структуры до индексации в&nbsp;Яндексе и&nbsp;Google занял четыре рабочие сессии. На каждом шаге агент выдавал пошаговую инструкцию, а&nbsp;я&nbsp;принимала редакторские и&nbsp;визуальные решения.</p>
-<div class="faqgrid">
-  <div class="card flat" style="--f:#ffd84d">
-    <div class="head2">01 · Архитектура от сценариев нанимателя</div>
-    <p class="body">Разные люди смотрят на кандидата под своим углом, поэтому на сайте четыре раздела: <a href="/">«По задачам»</a>, <a href="/companies">«По компаниям»</a>, <a href="/resume">«Резюме»</a> и&nbsp;<a href="/blog">«Блог»</a>. Каждый быстро находит нужное.</p>
+  <div class="wrap"><h2>Почему не&nbsp;Тильда: <span class="ye">сравнение на&nbsp;цифрах</span></h2><div class="prose">
+  <p>Начинала я&nbsp;с&nbsp;самого очевидного пути&nbsp;— Тильды. Как раз вышла новость про её MCP-сервер, и&nbsp;идея казалась идеальной: подключу агента, он сам соберёт страницы, а&nbsp;я&nbsp;буду контролировать результат. Первый черновик из четырёх страниц мы действительно выгрузили за одну сессию.</p>
+  <p>Дальше упёрлись в&nbsp;ограничения платформы. Сайт был собран на блоках с&nbsp;кастомным HTML-кодом, а&nbsp;бесплатная Тильда такие блоки отключает и&nbsp;не даёт подключить свой домен. Базовый тариф стоил 750 рублей в&nbsp;месяц или 6&nbsp;000 рублей в&nbsp;год&nbsp;— сумма подъёмная, но платить за конструктор до проверки гипотезы не хотелось. Перед оплатой я&nbsp;спросила агента про альтернативы, и&nbsp;мы переехали на бесплатный GitHub Pages.</p>
+</div>
+<div class="bgrid-2">
+  <div class="card flat" style="--f:#ffb3d3">
+    <div class="head2">Конструктор (Тильда)</div>
+    <p class="body">Базовый тариф&nbsp;— 750&nbsp;₽/мес или 6&nbsp;000&nbsp;₽/год (с&nbsp;доменом в&nbsp;подарок). Бесплатный план режет HTML-блоки и&nbsp;свой домен, сложнее гибко настраивать микроразметку и&nbsp;блог без доплат.</p>
   </div>
   <div class="card flat" style="--f:#a5e6de">
-    <div class="head2">02 · Хостинг и&nbsp;свой домен за 169&nbsp;₽</div>
-    <p class="body">Вместо платного конструктора выбрала статическую сборку и&nbsp;бесплатный GitHub Pages. Купила домен в&nbsp;Рег.ру на первый год, прописала DNS-записи по инструкции агента и&nbsp;включила HTTPS.</p>
-  </div>
-  <div class="card flat" style="--f:#ffb3d3">
-    <div class="head2">03 · Дизайн и&nbsp;тексты отдельно</div>
-    <p class="body">Первый строгий вариант выглядел как резюме на белом листке. По моим референсам мы пересобрали сайт в&nbsp;комиксный стиль с&nbsp;анимациями и&nbsp;иконками, а&nbsp;сухие формулировки агента я&nbsp;вычитывала и&nbsp;оживляла сама.</p>
-  </div>
-  <div class="card flat" style="--f:#cdb8ff">
-    <div class="head2">04 · Аналитика, SEO и&nbsp;GEO</div>
-    <p class="body">На сайт сразу встали Яндекс Метрика, Вебмастер, Google Search Console, sitemap.xml и&nbsp;микроразметка Schema.org (Person, Article, FAQPage), чтобы страницы находили и&nbsp;поисковики, и&nbsp;нейросети.</p>
+    <div class="head2">GitHub Pages + свой домен</div>
+    <p class="body">Хостинг&nbsp;— 0&nbsp;₽, домен в&nbsp;зоне .ru в&nbsp;Рег.ру&nbsp;— 169&nbsp;₽ за первый год (продление будет дороже, но для старта это копейки). Полная свобода по дизайну, SEO, sitemap.xml и&nbsp;JSON-LD.</p>
   </div>
 </div></div>
 </section><section class="ai alt lite">
-  <div class="wrap"><h2>Эволюция визуала: <span class="mk">было и&nbsp;стало</span></h2><p class="lead">Сначала я&nbsp;ушла от текстовой простыни в&nbsp;гуглдоке к&nbsp;аккуратному, но слишком сдержанному макету, а&nbsp;затем пересобрала визуал в&nbsp;стиль с&nbsp;характером.</p>
-<div style="display:grid;gap:24px;margin-top:24px">
+  <div class="wrap"><h2>Структура, визуал и&nbsp;<span class="mk">технические настройки</span></h2><div class="prose">
+  <p>Программиста во мне нет, поэтому за архитектуру сайта отвечал редактор. Я&nbsp;много раз собирала лендинги для компаний и&nbsp;экспертов и&nbsp;пошла от сценариев нанимателя: каждый смотрит на кандидата под своим углом, и&nbsp;важно, чтобы любой быстро находил нужное.</p>
+</div>
+<div class="bgrid-2">
+  <div class="card flat" style="--f:#ffd84d">
+    <div class="head2"><a href="/" style="color:inherit">«По задачам»</a></div>
+    <p class="body">Главная страница для тех, кому важно сразу увидеть масштаб: форматы контента, площадки и&nbsp;сферы, с&nbsp;которыми я&nbsp;работаю.</p>
+  </div>
+  <div class="card flat" style="--f:#b9dcff">
+    <div class="head2"><a href="/companies" style="color:inherit">«По компаниям»</a></div>
+    <p class="body">Для нанимателей, которые смотрят на конкретные бизнесы, контекст задач и&nbsp;измеримые результаты.</p>
+  </div>
+  <div class="card flat" style="--f:#ffb3d3">
+    <div class="head2"><a href="/resume" style="color:inherit">«Резюме»</a></div>
+    <p class="body">Классический опыт по годам и&nbsp;ролям&nbsp;— замена второму гуглдоку, который раньше приходилось отправлять отдельной ссылкой.</p>
+  </div>
+  <div class="card flat" style="--f:#cdb8ff">
+    <div class="head2"><a href="/blog" style="color:inherit">«Блог»</a></div>
+    <p class="body">Раздел для регулярных статей о&nbsp;контент-маркетинге, редакциях и&nbsp;ИИ&nbsp;— там уже лежит разбор моей ИИ-редакции и&nbsp;этот кейс.</p>
+  </div>
+</div>
+<div class="prose" style="margin-top:34px">
+  <p>На старте было тревожно: я&nbsp;никогда не покупала домены, не прописывала DNS-записи, не включала HTTPS и&nbsp;не подключала Яндекс Метрику, Вебмастер и&nbsp;Google Search Console. На деле с&nbsp;агентом всё оказалось проще&nbsp;— просишь расписать шаги простым языком, спокойно проходишь их по пунктам, и&nbsp;технические настройки закрываются без паники и&nbsp;разработчиков.</p>
+  <p>Больше всего времени ушло на визуал. Сначала я&nbsp;просила простой и&nbsp;лаконичный дизайн, и&nbsp;агент выдал аккуратный, но скучный макет&nbsp;— по ощущениям как резюме на белом листке. Тогда я&nbsp;принесла референсы, показала цвета и&nbsp;детали, и&nbsp;мы пересобрали сайт в&nbsp;комиксный стиль с&nbsp;анимациями и&nbsp;иконками. Тексты правили отдельно: агенты порой писали сухо и&nbsp;рублено, так что редактора приходилось включать регулярно.</p>
+</div>
+<div style="display:grid;gap:24px;margin-top:32px">
   <figure style="margin:0">
     <img src="/assets/img/blog-sayt-gdoc.jpg" alt="Старое портфолио в гуглдоке" style="width:100%;height:auto;border-radius:20px;border:3px solid #1f1a24;display:block">
     <figcaption class="body" style="margin-top:10px;opacity:.75">Точка А: так выглядело старое портфолио в&nbsp;гуглдоке.</figcaption>
@@ -686,11 +716,11 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
   </figure>
 </div></div>
 </section><section class="ai dark">
-  <div class="wrap"><h2>Три ИИ-агента и&nbsp;<span class="ye">система записочек</span></h2><p class="lead">В&nbsp;работе я&nbsp;использую сразу три инструмента&nbsp;— Claude Code, Antigravity и&nbsp;Codex на базовых подписках по 20 долларов в&nbsp;месяц, которые и&nbsp;так оплачены под клиентские задачи.</p>
-<div class="card flat mine" style="--f:#b9dcff">
-  <div class="head2">Как не зависеть от пятичасовых лимитов</div>
-  <p class="body">Лимит на объём работы, который обновляется раз в&nbsp;пять часов, есть у&nbsp;каждого инструмента, но быстрее всего он улетает в&nbsp;Claude Code. Чтобы не простаивать в&nbsp;ожидании сброса и&nbsp;свободно переключаться между моделями, все три агента подключены к&nbsp;одной общей папке-базе. В&nbsp;конце сессии агент оставляет в&nbsp;специальном файле короткую записку о&nbsp;том, что сделано и&nbsp;на чём мы остановились, а&nbsp;следующий сразу подхватывает задачу. Подробнее о&nbsp;моей системе проверок текстов читайте в&nbsp;статье <a href="/ai">«Как устроена моя ИИ-редакция»</a>.</p>
-</div></div>
+  <div class="wrap"><h2>Три ИИ-агента и&nbsp;<span class="ye">система записочек</span></h2><div class="prose">
+  <p>В&nbsp;работе у&nbsp;меня подключены сразу три инструмента: Claude Code, Antigravity и&nbsp;Codex. Во всех трёх оформлены базовые подписки по 20 долларов в&nbsp;месяц, которые и&nbsp;так оплачены под ежедневные клиентские задачи. Большую часть работы я&nbsp;делаю в&nbsp;Claude Code. Лимит на объём работы, который обновляется раз в&nbsp;пять часов, есть у&nbsp;каждого инструмента, но именно клодовские лимиты улетают быстрее всего&nbsp;— на больших правках 90% может сгореть незаметно.</p>
+  <p>Чтобы не простаивать в&nbsp;ожидании сброса и&nbsp;свободно переключаться между моделями, все три агента подключены к&nbsp;одной общей папке-базе. Они знают мои правила, опыт, тон и&nbsp;текущие задачи, ведут общий журнал и&nbsp;оставляют друг другу короткую записку в&nbsp;файле передачи эстафеты: что уже сделано, где лежат файлы и&nbsp;на чём мы остановились. Если у&nbsp;одного сгорел лимит или нужна другая модель под дизайн, следующий открывает записку и&nbsp;сразу подхватывает задачу.</p>
+</div>
+<div class="callout">Весь переезд занял четыре рабочие сессии и&nbsp;169 рублей за домен. Главный плюс работы с&nbsp;агентами&nbsp;— пропадает страх новичка «сейчас всё испорчу»: когда знаешь, что любую деталь можно поправить за вечер, собирать свой проект становится драйвово. Подробнее о&nbsp;моей системе проверок текстов читайте в&nbsp;статье <a href="/ai" style="color:#1f1a24;font-weight:800;text-decoration:underline">«Как устроена моя ИИ-редакция»</a>.</div></div>
 </section>
   <section class="ai alt lite ai-faq" id="faq">
   <div class="wrap">
