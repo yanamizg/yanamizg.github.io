@@ -549,6 +549,14 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .ai-crew{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,#cdb8ff;border:4px solid #1f1a24;border-radius:40px;box-shadow:12px 12px 0 #1f1a24;padding:70px 14px 0;overflow:hidden}
 #allrecords .ym .ai-crew svg{flex:1 1 0;min-width:0;width:33%;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
 #allrecords .ym .ai-crew svg:nth-child(2){flex-grow:1.35;animation-delay:-1.2s}#allrecords .ym .ai-crew svg:nth-child(3){animation-delay:-1.9s}
+#allrecords .ym .ai-crew.scene{padding:24px;align-items:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,var(--bg,#ffd84d)}
+#allrecords .ym .ai-crew.scene svg{flex:none;width:100%;max-width:340px;height:auto;animation:none}
+#allrecords .ym .ai-crew.scene .sc-bob{animation:bob 2.8s ease-in-out infinite;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-bob2{animation:bob 3.2s ease-in-out infinite -1.3s;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-scan{animation:sc-scan 4.2s ease-in-out infinite;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-pulse{animation:sc-pulse 2.6s ease-in-out infinite;transform-origin:center}
+@keyframes sc-scan{0%,100%{transform:translate(0,0) rotate(-4deg)}35%{transform:translate(26px,-14px) rotate(6deg)}70%{transform:translate(-10px,14px) rotate(-8deg)}}
+@keyframes sc-pulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(8deg)}}
 #allrecords .ym .ai-why{background:#ffd84d;border-top:4px solid #1f1a24;padding:80px 0 84px}
 #allrecords .ym .ai-why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:50px}
 #allrecords .ym .ai-why .cols{display:grid;gap:18px}
@@ -670,7 +678,58 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
         <h1>Как проверять тексты от&nbsp;<span class="mk">ИИ</span> на&nbsp;галлюцинации и&nbsp;нейрослоп</h1>
         <p class="dek">Практический разбор для редакторов и&nbsp;контент-маркетологов: почему нельзя просить нейросеть «напиши и&nbsp;проверь», как разделить вычитку на роли и&nbsp;почему финальное решение всегда остаётся за человеком.</p>
       </div>
-      <div class="ai-crew" aria-hidden="true"><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#7fd8cc" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#12a596" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#12a596" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#e0488c" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#7fd8cc" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#7fd8cc" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#12a596" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><path d="M138 60V140" fill="none" stroke-width="7"/><path d="M124 140H152L160 172H116Z" fill="#ffd84d" /><path d="M130 158V171M138 156V171M146 158V171" fill="none" /><circle cx="138" cy="122" r="8" fill="#7fd8cc" /></g></svg><svg viewBox="20 0 160 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#c5b3ff" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#8d6bff" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#8d6bff" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#ffd84d" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#8d6bff" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><rect x="120" y="62" width="50" height="62" rx="6" fill="#fffdf8" /><path d="M130 78H160M130 90H160M130 102H148" fill="none" stroke="#cfc7d3" stroke-width="6"/><circle cx="134" cy="122" r="8" fill="#c5b3ff" /></g></svg><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#ffeca3" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#ffd84d" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#ffd84d" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#e0488c" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#ffeca3" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#ffeca3" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#ffd84d" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M61 58H71M94 55V61M74 69H86" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><g transform="translate(146 88) rotate(12)"><path d="M-9-46H9V30L0 50-9 30Z" fill="#ff9d5c" /><path d="M-9 30H9" fill="none" /><path d="M-9-46V-58H9V-46" fill="#ff9cc8" /><path d="M-3 43 0 50 3 43Z" fill="#1f1a24" /></g><circle cx="138" cy="122" r="8" fill="#ffeca3" /></g></svg></div>
+      <div class="ai-crew scene" style="--bg:#ffd84d" aria-hidden="true"><svg viewBox="0 0 320 240" aria-hidden="true">
+  <g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- Тень и лист документа / таблицы правок -->
+    <rect x="64" y="34" width="166" height="184" rx="16" fill="#1f1a24"/>
+    <rect x="56" y="26" width="166" height="184" rx="16" fill="#fffdf8"/>
+    <!-- Шапка таблицы -->
+    <path d="M56 58V42Q56 26 72 26H206Q222 26 222 42V58Z" fill="#e0488c"/>
+    <circle cx="76" cy="42" r="5" fill="#ffd84d" stroke-width="3"/>
+    <circle cx="94" cy="42" r="5" fill="#fff" stroke-width="3"/>
+    <path d="M114 42H198" stroke="#fff" stroke-width="6"/>
+    <!-- Строка 1: зачёркнутый нейрослоп -->
+    <rect x="72" y="74" width="134" height="28" rx="8" fill="#ffe1ee" stroke-width="3"/>
+    <path d="M84 88H166" stroke="#b9a8b8" stroke-width="6"/>
+    <path d="M80 88H172" stroke="#e0488c" stroke-width="4.5"/>
+    <path d="M184 82L196 94M196 82L184 94" stroke="#e0488c" stroke-width="4"/>
+    <!-- Строка 2: предупреждение фактчека -->
+    <rect x="72" y="114" width="134" height="28" rx="8" fill="#fff3c4" stroke-width="3"/>
+    <path d="M84 128H156" stroke="#8b7d6b" stroke-width="6"/>
+    <circle cx="190" cy="128" r="9" fill="#ffd84d" stroke-width="3"/>
+    <path d="M190 123V129M190 133V133.5" stroke="#1f1a24" stroke-width="3"/>
+    <!-- Строка 3: одобрено редактором -->
+    <rect x="72" y="154" width="134" height="36" rx="8" fill="#d9f5ef" stroke-width="3"/>
+    <path d="M84 167H154M84 179H134" stroke="#12a596" stroke-width="5.5"/>
+    <path d="M178 172L186 180L200 164" stroke="#12a596" stroke-width="5"/>
+    <!-- Звёздочка-искра -->
+    <g class="sc-pulse" transform="translate(26 52)">
+      <path d="M14 0L18 10L28 14L18 18L14 28L10 18L0 14L10 10Z" fill="#ff9cc8"/>
+    </g>
+    <!-- Бейдж «ОК» справа сверху -->
+    <g class="sc-bob" transform="translate(238 42)">
+      <rect x="-26" y="-20" width="66" height="44" rx="14" fill="#1f1a24" transform="translate(5 5)"/>
+      <rect x="-26" y="-20" width="66" height="44" rx="14" fill="#d4f38a"/>
+      <path d="M-10 2L0 12L22 -8" stroke="#1f1a24" stroke-width="6"/>
+    </g>
+    <!-- Анимированная лупа-сканер -->
+    <g class="sc-scan">
+      <path d="M214 156L252 194" stroke="#1f1a24" stroke-width="14"/>
+      <path d="M214 156L252 194" stroke="#8d6bff" stroke-width="7"/>
+      <circle cx="182" cy="124" r="42" fill="rgba(180,216,255,0.45)" stroke="#1f1a24" stroke-width="6"/>
+      <circle cx="182" cy="124" r="33" fill="none" stroke="#12a596" stroke-width="3.5" stroke-dasharray="10 7"/>
+      <path d="M160 110C164 100 172 95 182 95" stroke="#fff" stroke-width="5"/>
+    </g>
+    <!-- Маленький бейдж «6 ролей» снизу слева -->
+    <g class="sc-bob2" transform="translate(48 184)">
+      <rect x="-34" y="-18" width="76" height="36" rx="18" fill="#1f1a24" transform="translate(4 4)"/>
+      <rect x="-34" y="-18" width="76" height="36" rx="18" fill="#ff9d5c"/>
+      <circle cx="-16" cy="0" r="5" fill="#fff" stroke-width="3"/>
+      <circle cx="4" cy="0" r="5" fill="#ffd84d" stroke-width="3"/>
+      <circle cx="24" cy="0" r="5" fill="#a5e6de" stroke-width="3"/>
+    </g>
+  </g>
+</svg></div>
     </div>
   </section>
   <section class="ai-why">
