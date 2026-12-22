@@ -716,5 +716,23 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
   <span>Сайт использует cookie и&nbsp;Яндекс Метрику для анализа посещаемости. Подробнее&nbsp;— в&nbsp;<a href="/privacy/">политике конфиденциальности</a>.</span>
   <button type="button" id="ymCkOk">Ок</button>
 </div>
-<script>(function(){try{if(!localStorage.getItem('ym_cookie_ok')){var b=document.getElementById('ymCk');if(b){b.classList.add('show');document.getElementById('ymCkOk').onclick=function(){localStorage.setItem('ym_cookie_ok','1');b.classList.remove('show');var c=document.getElementById('ymCons');if(c)c.classList.remove('above-ck');};}}}catch(e){}})();</script></body>
+<script>(function(){try{if(!localStorage.getItem('ym_cookie_ok')){var b=document.getElementById('ymCk');if(b){b.classList.add('show');document.getElementById('ymCkOk').onclick=function(){localStorage.setItem('ym_cookie_ok','1');b.classList.remove('show');var c=document.getElementById('ymCons');if(c)c.classList.remove('above-ck');};}}}catch(e){}})();</script><style>
+.ym-cons{position:fixed;right:20px;bottom:20px;z-index:9998;width:320px;background:#ffd84d;color:#1f1a24;border:3px solid #1f1a24;border-radius:22px;box-shadow:6px 6px 0 #1f1a24;padding:18px 20px 18px;font-family:'Onest',system-ui,sans-serif;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,bottom .2s ease}
+.ym-cons.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.ym-cons.above-ck{bottom:118px}
+.ym-cons-x{position:absolute;top:10px;right:12px;width:28px;height:28px;border:0;background:transparent;color:#1f1a24;font-size:20px;line-height:1;font-weight:800;cursor:pointer;border-radius:99px;opacity:.65}
+.ym-cons-x:hover{opacity:1;background:rgba(31,26,36,.08)}
+.ym-cons h4{margin:0 24px 6px 0;font-size:16.5px;font-weight:900;line-height:1.2}
+.ym-cons p{margin:0 0 14px;font-size:13.5px;line-height:1.42;color:#2d2633}
+.ym-cons a.ym-cons-btn{display:inline-flex;align-items:center;gap:6px;background:#e0488c;color:#fff;text-decoration:none;border:2.5px solid #1f1a24;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:800;box-shadow:3px 3px 0 #1f1a24;transition:transform .12s,box-shadow .12s}
+.ym-cons a.ym-cons-btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 #1f1a24}
+@media (max-width:700px){.ym-cons{left:12px;right:12px;width:auto;bottom:12px;padding:14px 16px}.ym-cons.above-ck{bottom:108px}}
+</style>
+<aside class="ym-cons" id="ymCons" aria-label="Консультация по контенту">
+  <button type="button" class="ym-cons-x" id="ymConsX" aria-label="Закрыть">×</button>
+  <h4>Нужен разбор для&nbsp;вашего бизнеса?</h4>
+  <p>Не&nbsp;обязательно нанимать меня в&nbsp;штат&nbsp;— можно позвать на&nbsp;консультацию. Разберём, что и&nbsp;как делать с&nbsp;контентом.</p>
+  <a class="ym-cons-btn" href="https://t.me/yanamizgireva" target="_blank" rel="noopener">Написать в&nbsp;Telegram ↗</a>
+</aside>
+<script>(function(){try{if(sessionStorage.getItem('ym_cons_closed'))return;var el=document.getElementById('ymCons');if(!el)return;var ck=document.getElementById('ymCk');function sync(){var h=document.documentElement.scrollHeight-window.innerHeight;var ratio=h>0?window.scrollY/h:0;if(ck&&ck.classList.contains('show'))el.classList.add('above-ck');else el.classList.remove('above-ck');if(ratio>=0.28)el.classList.add('show');else el.classList.remove('show');}window.addEventListener('scroll',sync,{passive:true});sync();document.getElementById('ymConsX').onclick=function(){sessionStorage.setItem('ym_cons_closed','1');el.classList.remove('show');};}catch(e){}})();</script></body>
 </html>
