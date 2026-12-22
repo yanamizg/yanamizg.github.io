@@ -551,11 +551,11 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .ai-crew svg:nth-child(2){flex-grow:1.35;animation-delay:-1.2s}#allrecords .ym .ai-crew svg:nth-child(3){animation-delay:-1.9s}
 #allrecords .ym .ai-crew.scene{padding:26px 22px;align-items:center;justify-content:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,var(--bg,#ffd84d)}
 #allrecords .ym .ai-crew.scene svg{flex:none;width:100%;max-width:360px;height:auto;animation:none;overflow:visible}
-#allrecords .ym .ai-crew.scene .sc-bob{animation:bob 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-bob2{animation:bob 3.2s ease-in-out infinite -1.3s;transform-box:fill-box;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-scan{animation:sc-scan 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-float{animation:sc-float 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-pulse{animation:sc-pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-bob,#allrecords .ym .bcard-crew.scene .sc-bob{animation:bob 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-bob2,#allrecords .ym .bcard-crew.scene .sc-bob2{animation:bob 3.2s ease-in-out infinite -1.3s;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-scan,#allrecords .ym .bcard-crew.scene .sc-scan{animation:sc-scan 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-float,#allrecords .ym .bcard-crew.scene .sc-float{animation:sc-float 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-pulse,#allrecords .ym .bcard-crew.scene .sc-pulse{animation:sc-pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes sc-scan{0%,100%{transform:translate(0,0) rotate(-3deg)}35%{transform:translate(10px,-8px) rotate(4deg)}70%{transform:translate(-8px,8px) rotate(-5deg)}}
 @keyframes sc-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes sc-pulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(8deg)}}
@@ -618,7 +618,13 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .bcard-crew{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(rgba(31,26,36,.12) 1.3px,transparent 1.5px) 0 0/13px 13px,#fdf6e6;border:3px solid #1f1a24;border-radius:26px;padding:36px 14px 0;overflow:hidden}
 #allrecords .ym .bcard-crew svg{flex:1 1 0;min-width:0;width:33%}
 #allrecords .ym .bcard-crew svg:nth-child(2){flex-grow:1.3}
+#allrecords .ym .bcard-crew.scene{padding:18px;align-items:center}
+#allrecords .ym .bcard-crew.scene svg{flex:none;width:100%;max-width:300px;height:auto;overflow:visible}
 #allrecords .ym .bcard{display:flex;flex-direction:column;gap:14px;padding:32px;min-height:0;text-decoration:none;color:#1f1a24}
+#allrecords .ym .bcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+#allrecords .ym .bcard-ic{width:62px;height:62px;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid #1f1a24;border-radius:18px;box-shadow:3px 3px 0 #1f1a24;padding:6px;transition:transform .2s}
+#allrecords .ym .bcard-ic svg{width:100%;height:100%;display:block}
+#allrecords .ym .bcard:hover .bcard-ic{transform:rotate(-5deg) scale(1.06)}
 #allrecords .ym .bcard h3{font-size:28px;font-weight:900;letter-spacing:-.025em;line-height:1.12;margin:0;color:#1f1a24}
 #allrecords .ym .bcard .bcard-foot{margin-top:auto;padding-top:12px}
 #allrecords .ym .aip~*{margin:0}

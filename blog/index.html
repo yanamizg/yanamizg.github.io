@@ -550,11 +550,11 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .ai-crew svg:nth-child(2){flex-grow:1.35;animation-delay:-1.2s}#allrecords .ym .ai-crew svg:nth-child(3){animation-delay:-1.9s}
 #allrecords .ym .ai-crew.scene{padding:26px 22px;align-items:center;justify-content:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,var(--bg,#ffd84d)}
 #allrecords .ym .ai-crew.scene svg{flex:none;width:100%;max-width:360px;height:auto;animation:none;overflow:visible}
-#allrecords .ym .ai-crew.scene .sc-bob{animation:bob 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-bob2{animation:bob 3.2s ease-in-out infinite -1.3s;transform-box:fill-box;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-scan{animation:sc-scan 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-float{animation:sc-float 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-pulse{animation:sc-pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-bob,#allrecords .ym .bcard-crew.scene .sc-bob{animation:bob 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-bob2,#allrecords .ym .bcard-crew.scene .sc-bob2{animation:bob 3.2s ease-in-out infinite -1.3s;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-scan,#allrecords .ym .bcard-crew.scene .sc-scan{animation:sc-scan 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-float,#allrecords .ym .bcard-crew.scene .sc-float{animation:sc-float 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-pulse,#allrecords .ym .bcard-crew.scene .sc-pulse{animation:sc-pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes sc-scan{0%,100%{transform:translate(0,0) rotate(-3deg)}35%{transform:translate(10px,-8px) rotate(4deg)}70%{transform:translate(-8px,8px) rotate(-5deg)}}
 @keyframes sc-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes sc-pulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(8deg)}}
@@ -617,7 +617,13 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .bcard-crew{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(rgba(31,26,36,.12) 1.3px,transparent 1.5px) 0 0/13px 13px,#fdf6e6;border:3px solid #1f1a24;border-radius:26px;padding:36px 14px 0;overflow:hidden}
 #allrecords .ym .bcard-crew svg{flex:1 1 0;min-width:0;width:33%}
 #allrecords .ym .bcard-crew svg:nth-child(2){flex-grow:1.3}
+#allrecords .ym .bcard-crew.scene{padding:18px;align-items:center}
+#allrecords .ym .bcard-crew.scene svg{flex:none;width:100%;max-width:300px;height:auto;overflow:visible}
 #allrecords .ym .bcard{display:flex;flex-direction:column;gap:14px;padding:32px;min-height:0;text-decoration:none;color:#1f1a24}
+#allrecords .ym .bcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+#allrecords .ym .bcard-ic{width:62px;height:62px;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid #1f1a24;border-radius:18px;box-shadow:3px 3px 0 #1f1a24;padding:6px;transition:transform .2s}
+#allrecords .ym .bcard-ic svg{width:100%;height:100%;display:block}
+#allrecords .ym .bcard:hover .bcard-ic{transform:rotate(-5deg) scale(1.06)}
 #allrecords .ym .bcard h3{font-size:28px;font-weight:900;letter-spacing:-.025em;line-height:1.12;margin:0;color:#1f1a24}
 #allrecords .ym .bcard .bcard-foot{margin-top:auto;padding-top:12px}
 #allrecords .ym .aip~*{margin:0}
@@ -684,24 +690,71 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
 <section class="sec dark blog-list">
   <div class="wrap">
     <div class="bgrid">
-      <a class="card flat bcard-feat" href="/ai/" style="--f:#cdb8ff">
+      <a class="card flat bcard-feat" href="/blog/proverka-tekstov-ot-ii/" style="--f:#ffd84d">
   <div class="bcard-text">
     <span class="tag">ИИ в работе редактора</span>
-    <h3>Как устроена моя ИИ-редакция</h3>
-    <p class="body">Шесть автоматических проверок текста, радар инфоповодов, парное письмо и память о проекте в Claude Code, Codex и Antigravity — и что остаётся за человеком.</p>
-    <div class="bcard-foot"><span>5 мин чтения · обновлено 22.12.2026</span><span class="more-btn">Читать →</span></div>
+    <h3>Как проверять тексты от ИИ на галлюцинации и нейрослоп</h3>
+    <p class="body">Почему нельзя просить нейросеть «напиши и проверь», какие 6 ролей-скилов я использую в работе, как выглядит единая таблица правок и почему решение всегда остаётся за человеком.</p>
+    <div class="bcard-foot"><span>5 мин чтения · 22.12.2026</span><span class="more-btn">Читать →</span></div>
   </div>
-  <div class="bcard-crew" aria-hidden="true"><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#7fd8cc" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#12a596" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#12a596" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#e0488c" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#7fd8cc" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#7fd8cc" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#12a596" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><path d="M138 60V140" fill="none" stroke-width="7"/><path d="M124 140H152L160 172H116Z" fill="#ffd84d" /><path d="M130 158V171M138 156V171M146 158V171" fill="none" /><circle cx="138" cy="122" r="8" fill="#7fd8cc" /></g></svg><svg viewBox="20 0 160 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#c5b3ff" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#8d6bff" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#8d6bff" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#ffd84d" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#8d6bff" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><rect x="120" y="62" width="50" height="62" rx="6" fill="#fffdf8" /><path d="M130 78H160M130 90H160M130 102H148" fill="none" stroke="#cfc7d3" stroke-width="6"/><circle cx="134" cy="122" r="8" fill="#c5b3ff" /></g></svg><svg viewBox="0 0 180 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#ffeca3" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#ffd84d" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#ffd84d" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#e0488c" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#ffeca3" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#ffeca3" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#ffd84d" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M61 58H71M94 55V61M74 69H86" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><g transform="translate(146 88) rotate(12)"><path d="M-9-46H9V30L0 50-9 30Z" fill="#ff9d5c" /><path d="M-9 30H9" fill="none" /><path d="M-9-46V-58H9V-46" fill="#ff9cc8" /><path d="M-3 43 0 50 3 43Z" fill="#1f1a24" /></g><circle cx="138" cy="122" r="8" fill="#ffeca3" /></g></svg></div>
+  <div class="bcard-crew scene" aria-hidden="true"><svg viewBox="0 0 360 280" aria-hidden="true">
+  <g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- Задний лист-подложка под углом -->
+    <g transform="translate(180 142) rotate(-7)">
+      <rect x="-108" y="-82" width="216" height="164" rx="18" fill="#1f1a24" transform="translate(7 7)"/>
+      <rect x="-108" y="-82" width="216" height="164" rx="18" fill="#fffdf8"/>
+      <path d="M-84 -46H70M-84 -18H44M-84 10H82M-84 38H56" stroke="#d8d0dd" stroke-width="7"/>
+    </g>
+    <!-- Центральная лупа-детектор -->
+    <g class="sc-scan">
+      <path d="M236 188L286 238" stroke="#1f1a24" stroke-width="18"/>
+      <path d="M236 188L286 238" stroke="#8d6bff" stroke-width="9"/>
+      <circle cx="182" cy="134" r="76" fill="#1f1a24" transform="translate(6 6)"/>
+      <circle cx="182" cy="134" r="76" fill="#fff"/>
+      <circle cx="182" cy="134" r="64" fill="#eef7ff" stroke="#12a596" stroke-width="3.5" stroke-dasharray="10 7"/>
+      <!-- Пойманный нейрослоп (зачёркнут розовым) -->
+      <rect x="132" y="102" width="100" height="22" rx="7" fill="#ffe1ee" stroke-width="3"/>
+      <path d="M142 113H204" stroke="#e0488c" stroke-width="4.5"/>
+      <path d="M214 108L224 118M224 108L214 118" stroke="#e0488c" stroke-width="3.5"/>
+      <!-- Проверенная строка с галочкой -->
+      <rect x="132" y="136" width="100" height="28" rx="7" fill="#d9f5ef" stroke-width="3"/>
+      <path d="M142 150H192" stroke="#12a596" stroke-width="5"/>
+      <path d="M204 150L211 157L224 143" stroke="#12a596" stroke-width="4.5"/>
+      <!-- Блик на стекле -->
+      <path d="M138 96C146 82 160 74 176 74" stroke="#fff" stroke-width="5.5"/>
+    </g>
+    <!-- Круглая печать-штамп справа сверху -->
+    <g class="sc-bob">
+      <circle cx="290" cy="68" r="36" fill="#1f1a24" transform="translate(5 5)"/>
+      <circle cx="290" cy="68" r="36" fill="#d4f38a"/>
+      <circle cx="290" cy="68" r="27" fill="none" stroke="#1f1a24" stroke-width="2.5" stroke-dasharray="5 5"/>
+      <path d="M276 68L286 78L306 56" stroke="#1f1a24" stroke-width="6"/>
+    </g>
+    <!-- Мини-робот редактор снизу слева -->
+    <g class="sc-bob2">
+      <rect x="40" y="176" width="68" height="54" rx="16" fill="#1f1a24" transform="translate(4 4)"/>
+      <rect x="40" y="176" width="68" height="54" rx="16" fill="#e0488c"/>
+      <path d="M74 176V162" stroke="#1f1a24" stroke-width="4.5"/>
+      <circle cx="74" cy="157" r="6" fill="#ffd84d"/>
+      <rect x="50" y="188" width="48" height="28" rx="9" fill="#1f1a24"/>
+      <path d="M62 199V203M86 199V203M68 209C71 212 77 212 80 209" stroke="#7ff5e6" stroke-width="4"/>
+    </g>
+    <!-- Искра слева сверху -->
+    <g class="sc-pulse">
+      <path d="M62 42L66 53L77 57L66 61L62 72L58 61L47 57L58 53Z" fill="#ff9cc8"/>
+    </g>
+  </g>
+</svg></div>
 </a><a class="card flat bcard" href="/blog/sayt-portfolio-s-ii-agentami/" style="--f:#a5e6de">
-  <span class="tag">Кейс · Сайт и ИИ</span>
+  <div class="bcard-top"><span class="tag">Кейс · Сайт и ИИ</span><div class="bcard-ic" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f1a24" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M22 40L12 50L24 48Z" fill="#e0488c" /><path d="M42 40L52 50L40 48Z" fill="#e0488c" /><path d="M32 10C42 20 44 34 40 48H24C20 34 22 20 32 10Z" fill="#fff" /><path d="M32 10C37 15 40 20 41 26H23C24 20 27 15 32 10Z" fill="#e0488c" /><circle cx="32" cy="34" r="5.5" fill="#b4d8ff" /></g></svg></div></div>
   <h3>Как сделать сайт-портфолио с ИИ-агентами за 169 рублей</h3>
   <p class="body">Пошаговый разбор переезда из двух гуглдоков на GitHub Pages за 4 вечера: структура под нанимателя, отказ от конструктора, дизайн, аналитика и работа сразу в трёх агентах.</p>
   <div class="bcard-foot"><span>4 мин чтения · 22.12.2026</span><span class="more-btn">Читать →</span></div>
-</a><a class="card flat bcard" href="/blog/proverka-tekstov-ot-ii/" style="--f:#ffd84d">
-  <span class="tag">ИИ в работе редактора</span>
-  <h3>Как проверять тексты от ИИ на галлюцинации и нейрослоп</h3>
-  <p class="body">Почему нельзя просить нейросеть «напиши и проверь», какие 6 ролей-скилов я использую в работе, как выглядит единая таблица правок и почему решение всегда остаётся за человеком.</p>
-  <div class="bcard-foot"><span>5 мин чтения · 22.12.2026</span><span class="more-btn">Читать →</span></div>
+</a><a class="card flat bcard" href="/ai/" style="--f:#cdb8ff">
+  <div class="bcard-top"><span class="tag">ИИ в работе редактора</span><div class="bcard-ic" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f1a24" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M32 14V8" fill="none" /><circle cx="32" cy="7" r="3.5" fill="#ffd84d" /><rect x="12" y="16" width="40" height="34" rx="11" fill="#8d6bff" /><rect x="18" y="23" width="28" height="18" rx="6" fill="#1f1a24" /><path d="M25 31V33M39 31V33M28 36C30 38 34 38 36 36" fill="none" stroke="#7ff5e6" stroke-width="3.5"/><path d="M24 50V56M40 50V56" fill="none" /></g></svg></div></div>
+  <h3>Как устроена моя ИИ-редакция</h3>
+  <p class="body">Шесть автоматических проверок текста, радар инфоповодов, парное письмо и память о проекте в Claude Code, Codex и Antigravity — и что остаётся за человеком.</p>
+  <div class="bcard-foot"><span>5 мин чтения · обновлено 22.12.2026</span><span class="more-btn">Читать →</span></div>
 </a>
     </div>
   </div>
