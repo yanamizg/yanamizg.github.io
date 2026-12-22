@@ -653,6 +653,18 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
     <a href="https://wa.me/79379836631"><span>WhatsApp</span><span>↗</span></a>
   </div>
 </div></section>
-<footer><div class="wrap">© 2026 Яна Мизгирёва · <a href="/companies">по компаниям</a> · <a href="/">по задачам</a> · <a href="/resume">резюме</a></div></footer>
-</div><div class="ym floatbox"><a class="floatcta" href="https://t.me/yanamizgireva"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 3.2 2.9 10.5c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.7 3.5c.7.5 1.7.1 1.9-.8L23 4.5c.2-1-.6-1.7-1.4-1.3ZM9.6 13.8l8.3-6.6-6.6 7.9-.3 3-1.4-4.3Z"/></svg><span>Написать в&nbsp;Telegram</span></a></div></div></body>
+<footer><div class="wrap">© 2026 Яна Мизгирёва · <a href="/companies">по компаниям</a> · <a href="/">по задачам</a> · <a href="/resume">резюме</a> · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Политика конфиденциальности</a></div></footer>
+</div><div class="ym floatbox"><a class="floatcta" href="https://t.me/yanamizgireva"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 3.2 2.9 10.5c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.7 3.5c.7.5 1.7.1 1.9-.8L23 4.5c.2-1-.6-1.7-1.4-1.3ZM9.6 13.8l8.3-6.6-6.6 7.9-.3 3-1.4-4.3Z"/></svg><span>Написать в&nbsp;Telegram</span></a></div></div><style>
+.ym-ck{position:fixed;right:20px;bottom:20px;z-index:9999;max-width:420px;background:#fff;color:#1f1a24;border:3px solid #1f1a24;border-radius:20px;box-shadow:6px 6px 0 #1f1a24;padding:16px 18px;font-family:'Onest',system-ui,sans-serif;font-size:14px;line-height:1.45;display:none;align-items:center;gap:14px}
+.ym-ck.show{display:flex}
+.ym-ck a{color:#b01d63;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ym-ck button{flex-shrink:0;cursor:pointer;background:#ffd84d;color:#1f1a24;border:2.5px solid #1f1a24;border-radius:999px;padding:8px 18px;font-family:inherit;font-size:14px;font-weight:800;box-shadow:3px 3px 0 #1f1a24;transition:transform .12s,box-shadow .12s}
+.ym-ck button:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 #1f1a24}
+@media (max-width:600px){.ym-ck{left:12px;right:12px;bottom:12px;max-width:none;padding:14px}}
+</style>
+<div class="ym-ck" id="ymCk" role="dialog" aria-label="Уведомление о cookie">
+  <span>Сайт использует cookie и&nbsp;Яндекс Метрику для анализа посещаемости. Подробнее&nbsp;— в&nbsp;<a href="/privacy/">политике конфиденциальности</a>.</span>
+  <button type="button" id="ymCkOk">Ок</button>
+</div>
+<script>(function(){try{if(!localStorage.getItem('ym_cookie_ok')){var b=document.getElementById('ymCk');if(b){b.classList.add('show');document.getElementById('ymCkOk').onclick=function(){localStorage.setItem('ym_cookie_ok','1');b.classList.remove('show');};}}}catch(e){}})();</script></body>
 </html>
