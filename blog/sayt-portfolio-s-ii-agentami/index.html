@@ -549,13 +549,15 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .ai-crew{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,#cdb8ff;border:4px solid #1f1a24;border-radius:40px;box-shadow:12px 12px 0 #1f1a24;padding:70px 14px 0;overflow:hidden}
 #allrecords .ym .ai-crew svg{flex:1 1 0;min-width:0;width:33%;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
 #allrecords .ym .ai-crew svg:nth-child(2){flex-grow:1.35;animation-delay:-1.2s}#allrecords .ym .ai-crew svg:nth-child(3){animation-delay:-1.9s}
-#allrecords .ym .ai-crew.scene{padding:24px;align-items:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,var(--bg,#ffd84d)}
-#allrecords .ym .ai-crew.scene svg{flex:none;width:100%;max-width:340px;height:auto;animation:none}
-#allrecords .ym .ai-crew.scene .sc-bob{animation:bob 2.8s ease-in-out infinite;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-bob2{animation:bob 3.2s ease-in-out infinite -1.3s;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-scan{animation:sc-scan 4.2s ease-in-out infinite;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-pulse{animation:sc-pulse 2.6s ease-in-out infinite;transform-origin:center}
-@keyframes sc-scan{0%,100%{transform:translate(0,0) rotate(-4deg)}35%{transform:translate(26px,-14px) rotate(6deg)}70%{transform:translate(-10px,14px) rotate(-8deg)}}
+#allrecords .ym .ai-crew.scene{padding:26px 22px;align-items:center;justify-content:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,var(--bg,#ffd84d)}
+#allrecords .ym .ai-crew.scene svg{flex:none;width:100%;max-width:360px;height:auto;animation:none;overflow:visible}
+#allrecords .ym .ai-crew.scene .sc-bob{animation:bob 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-bob2{animation:bob 3.2s ease-in-out infinite -1.3s;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-scan{animation:sc-scan 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-float{animation:sc-float 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-pulse{animation:sc-pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sc-scan{0%,100%{transform:translate(0,0) rotate(-3deg)}35%{transform:translate(10px,-8px) rotate(4deg)}70%{transform:translate(-8px,8px) rotate(-5deg)}}
+@keyframes sc-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes sc-pulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(8deg)}}
 #allrecords .ym .ai-why{background:#ffd84d;border-top:4px solid #1f1a24;padding:80px 0 84px}
 #allrecords .ym .ai-why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:50px}
@@ -678,39 +680,51 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
         <h1>Как сделать сайт&#8209;портфолио с&nbsp;<span class="mk">ИИ&#8209;агентами</span> за&nbsp;169&nbsp;₽</h1>
         <p class="dek">Пошаговый разбор для редакторов, маркетологов и&nbsp;экспертов: как уйти из гуглдоков на свой домен и&nbsp;GitHub Pages без платных конструкторов, программистов и&nbsp;паники.</p>
       </div>
-      <div class="ai-crew scene" style="--bg:#a5e6de" aria-hidden="true"><svg viewBox="0 0 320 240" aria-hidden="true">
+      <div class="ai-crew scene" style="--bg:#a5e6de" aria-hidden="true"><svg viewBox="0 0 360 280" aria-hidden="true">
   <g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
-    <!-- Окно браузера -->
-    <rect x="34" y="42" width="224" height="160" rx="16" fill="#1f1a24"/>
-    <rect x="26" y="34" width="224" height="160" rx="16" fill="#fffdf8"/>
-    <path d="M26 66V50Q26 34 42 34H234Q250 34 250 50V66Z" fill="#8d6bff"/>
-    <circle cx="46" cy="50" r="5" fill="#ff9cc8" stroke-width="3"/>
-    <circle cx="64" cy="50" r="5" fill="#ffd84d" stroke-width="3"/>
-    <circle cx="82" cy="50" r="5" fill="#a5e6de" stroke-width="3"/>
-    <rect x="100" y="42" width="132" height="16" rx="8" fill="#fff" stroke-width="3"/>
-    <!-- Макет сайта внутри -->
-    <rect x="44" y="82" width="110" height="44" rx="10" fill="#ffd84d" stroke-width="3.5"/>
-    <path d="M56 98H126M56 112H106" stroke="#1f1a24" stroke-width="5"/>
-    <rect x="166" y="82" width="66" height="44" rx="10" fill="#ff9cc8" stroke-width="3.5"/>
-    <circle cx="199" cy="104" r="12" fill="#fff" stroke-width="3.5"/>
-    <rect x="44" y="138" width="56" height="40" rx="10" fill="#a5e6de" stroke-width="3.5"/>
-    <rect x="110" y="138" width="56" height="40" rx="10" fill="#b4d8ff" stroke-width="3.5"/>
-    <rect x="176" y="138" width="56" height="40" rx="10" fill="#ffd0ae" stroke-width="3.5"/>
-    <!-- Бейдж 169 ₽ -->
-    <g class="sc-bob" transform="translate(248 48) rotate(8)">
-      <rect x="-46" y="-22" width="92" height="44" rx="22" fill="#1f1a24" transform="translate(4 4)"/>
-      <rect x="-46" y="-22" width="92" height="44" rx="22" fill="#ffd84d"/>
-      <text x="0" y="7" text-anchor="middle" fill="#1f1a24" stroke="none" font-family="system-ui,sans-serif" font-weight="900" font-size="22">169 ₽</text>
+    <!-- Облачко кода слева сверху -->
+    <g class="sc-bob2">
+      <path d="M44 84H112Q126 84 126 70Q126 56 112 56Q110 40 92 40Q76 40 72 52Q58 48 48 58Q36 62 36 74Q36 84 44 84Z" fill="#1f1a24" transform="translate(4 4)"/>
+      <path d="M44 84H112Q126 84 126 70Q126 56 112 56Q110 40 92 40Q76 40 72 52Q58 48 48 58Q36 62 36 74Q36 84 44 84Z" fill="#fff"/>
+      <path d="M68 58L60 66L68 74M92 58L100 66L92 74M83 56L77 76" stroke="#8d6bff" stroke-width="4"/>
     </g>
-    <!-- Иконка кода </> снизу справа -->
-    <g class="sc-bob2" transform="translate(254 180) rotate(-6)">
-      <rect x="-34" y="-24" width="68" height="48" rx="14" fill="#1f1a24" transform="translate(4 4)"/>
-      <rect x="-34" y="-24" width="68" height="48" rx="14" fill="#e0488c"/>
-      <path d="M-12 -10L-22 0L-12 10M12 -10L22 0L12 10M4 -12L-4 12" stroke="#fff" stroke-width="4.5"/>
+    <!-- Открытый ноутбук внизу -->
+    <rect x="86" y="128" width="188" height="106" rx="14" fill="#1f1a24" transform="translate(6 6)"/>
+    <rect x="86" y="128" width="188" height="106" rx="14" fill="#fffdf8"/>
+    <rect x="100" y="142" width="160" height="78" rx="8" fill="#fdf6e6" stroke-width="3.5"/>
+    <!-- Цветные блоки сайта на экране -->
+    <rect x="110" y="152" width="76" height="24" rx="5" fill="#ffd84d" stroke-width="3"/>
+    <rect x="194" y="152" width="56" height="24" rx="5" fill="#ff9cc8" stroke-width="3"/>
+    <rect x="110" y="184" width="42" height="26" rx="5" fill="#b4d8ff" stroke-width="3"/>
+    <rect x="160" y="184" width="42" height="26" rx="5" fill="#d4f38a" stroke-width="3"/>
+    <rect x="210" y="184" width="40" height="26" rx="5" fill="#ff9d5c" stroke-width="3"/>
+    <!-- Клавиатура ноутбука -->
+    <path d="M64 234H296L310 252Q310 258 302 258H58Q50 258 50 252Z" fill="#12a596"/>
+    <path d="M158 234L164 244H196L202 234" stroke="#1f1a24" stroke-width="4"/>
+    <!-- Взлетающая ракета из центра экрана -->
+    <g class="sc-float">
+      <!-- Хвост огня -->
+      <path d="M180 154C170 138 174 128 180 120C186 128 190 138 180 154Z" fill="#ff9d5c"/>
+      <path d="M180 144C175 135 177 130 180 126C183 130 185 135 180 144Z" fill="#ffd84d" stroke="none"/>
+      <!-- Крылья ракеты -->
+      <path d="M158 102L138 124L160 122Z" fill="#e0488c"/>
+      <path d="M202 102L222 124L200 122Z" fill="#e0488c"/>
+      <!-- Корпус ракеты -->
+      <path d="M180 34C198 52 204 82 200 122H160C156 82 162 52 180 34Z" fill="#fff"/>
+      <path d="M180 34C189 43 194 55 197 68H163C166 55 171 43 180 34Z" fill="#e0488c"/>
+      <!-- Иллюминатор -->
+      <circle cx="180" cy="90" r="12" fill="#b4d8ff" stroke-width="3.5"/>
     </g>
-    <!-- Звёздочка -->
-    <g class="sc-pulse" transform="translate(14 166)">
-      <path d="M14 0L18 10L28 14L18 18L14 28L10 18L0 14L10 10Z" fill="#ffd84d"/>
+    <!-- Бирка-ценник 169 ₽ справа сверху -->
+    <g class="sc-bob">
+      <path d="M248 64L266 44H322Q332 44 332 54V82Q332 92 322 92H266L248 72Z" fill="#1f1a24" transform="translate(4 4)"/>
+      <path d="M248 64L266 44H322Q332 44 332 54V82Q332 92 322 92H266L248 72Z" fill="#ffd84d"/>
+      <circle cx="264" cy="68" r="4.5" fill="#fff" stroke-width="3"/>
+      <text x="299" y="75" text-anchor="middle" fill="#1f1a24" stroke="none" font-family="system-ui,sans-serif" font-weight="900" font-size="19">169 ₽</text>
+    </g>
+    <!-- Звёздочка справа внизу -->
+    <g class="sc-pulse">
+      <path d="M314 146L318 156L328 160L318 164L314 174L310 164L300 160L310 156Z" fill="#ffd84d"/>
     </g>
   </g>
 </svg></div>

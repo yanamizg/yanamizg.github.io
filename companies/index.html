@@ -548,13 +548,15 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .ai-crew{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,#cdb8ff;border:4px solid #1f1a24;border-radius:40px;box-shadow:12px 12px 0 #1f1a24;padding:70px 14px 0;overflow:hidden}
 #allrecords .ym .ai-crew svg{flex:1 1 0;min-width:0;width:33%;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
 #allrecords .ym .ai-crew svg:nth-child(2){flex-grow:1.35;animation-delay:-1.2s}#allrecords .ym .ai-crew svg:nth-child(3){animation-delay:-1.9s}
-#allrecords .ym .ai-crew.scene{padding:24px;align-items:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,var(--bg,#ffd84d)}
-#allrecords .ym .ai-crew.scene svg{flex:none;width:100%;max-width:340px;height:auto;animation:none}
-#allrecords .ym .ai-crew.scene .sc-bob{animation:bob 2.8s ease-in-out infinite;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-bob2{animation:bob 3.2s ease-in-out infinite -1.3s;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-scan{animation:sc-scan 4.2s ease-in-out infinite;transform-origin:center}
-#allrecords .ym .ai-crew.scene .sc-pulse{animation:sc-pulse 2.6s ease-in-out infinite;transform-origin:center}
-@keyframes sc-scan{0%,100%{transform:translate(0,0) rotate(-4deg)}35%{transform:translate(26px,-14px) rotate(6deg)}70%{transform:translate(-10px,14px) rotate(-8deg)}}
+#allrecords .ym .ai-crew.scene{padding:26px 22px;align-items:center;justify-content:center;background:radial-gradient(rgba(31,26,36,.13) 1.3px,transparent 1.5px) 0 0/13px 13px,var(--bg,#ffd84d)}
+#allrecords .ym .ai-crew.scene svg{flex:none;width:100%;max-width:360px;height:auto;animation:none;overflow:visible}
+#allrecords .ym .ai-crew.scene .sc-bob{animation:bob 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-bob2{animation:bob 3.2s ease-in-out infinite -1.3s;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-scan{animation:sc-scan 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-float{animation:sc-float 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#allrecords .ym .ai-crew.scene .sc-pulse{animation:sc-pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sc-scan{0%,100%{transform:translate(0,0) rotate(-3deg)}35%{transform:translate(10px,-8px) rotate(4deg)}70%{transform:translate(-8px,8px) rotate(-5deg)}}
+@keyframes sc-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes sc-pulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(8deg)}}
 #allrecords .ym .ai-why{background:#ffd84d;border-top:4px solid #1f1a24;padding:80px 0 84px}
 #allrecords .ym .ai-why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:50px}
