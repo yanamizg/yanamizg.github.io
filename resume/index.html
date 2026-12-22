@@ -513,6 +513,7 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .rs-sum{margin-top:60px}
 #allrecords .ym .rs-sum .card{min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;padding:34px}
 #allrecords .ym .rs-sum p{font-size:17px;line-height:1.55;color:#2d2633}
+#allrecords .ym .rs-sum p strong{color:#1f1a24;font-weight:700}
 #allrecords .ym .nowgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:48px}
 #allrecords .ym .job.now{display:flex;flex-direction:column;gap:14px;position:relative;background:var(--f);color:#1f1a24;border:0;border-radius:28px;padding:30px 32px 32px}
 #allrecords .ym .job.now .when{align-self:flex-start;background:#fff;border:2px solid #1f1a24;border-radius:99px;padding:6px 14px;color:#1f1a24;font-size:14px;font-weight:700}
@@ -587,7 +588,7 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .bcard h3{font-size:28px;font-weight:900;letter-spacing:-.025em;line-height:1.12;margin:0;color:#1f1a24}
 #allrecords .ym .bcard .bcard-foot{margin-top:auto;padding-top:12px}
 #allrecords .ym .aip~*{margin:0}
-#allrecords .ym .contact p{font-size:19px;line-height:1.6;margin-top:26px;color:#1f1a24;max-width:640px}
+#allrecords .ym .contact p:not(.note){font-size:19px;line-height:1.6;margin-top:26px;color:#1f1a24;max-width:640px}
 #allrecords .ym .contact>.wrap>.ct-art{margin:0}
 #allrecords .ym .two>.card{grid-column:auto}
 #allrecords .ym .topnum>.tag{margin-bottom:0!important}#allrecords .ym .topnum .what{margin-top:auto}
@@ -612,7 +613,7 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .timeline{gap:14px;margin-top:32px}#allrecords .ym .timeline .job{margin-left:32px;padding:20px 18px 22px;box-shadow:4px 4px 0 #1f1a24;border-radius:22px}#allrecords .ym .timeline .job:not(:last-child)::after{left:-27px;top:50px;height:calc(100% - 6px);border-left-width:3px}#allrecords .ym .timeline .job::before{left:-35px;width:20px;height:20px;border-width:3px}#allrecords .ym .timeline .job h3{font-size:25px}
 #allrecords .ym .rs-old #edu{margin-top:60px}#allrecords .ym .edu{margin-top:26px;gap:14px}
 #allrecords .ym .ai-top{padding:110px 0 50px}#allrecords .ym .ai-top .wrap{padding-right:33px}#allrecords .ym .ai-crew{box-shadow:9px 9px 0 #1f1a24;border-radius:28px;padding-top:36px}#allrecords .ym .ai-why{padding:56px 0 60px}
-#allrecords .ym .aip p,#allrecords .ym .contact p{font-size:17px}#allrecords .ym .aip .dark .callout{font-size:17px;padding:24px 22px}
+#allrecords .ym .aip p,#allrecords .ym .contact p:not(.note){font-size:17px}#allrecords .ym .aip .dark .callout{font-size:17px;padding:24px 22px}
 #allrecords .ym .aip .tools .card{flex-basis:280px;min-height:0}#allrecords .ym .mine{padding:24px 22px;margin-top:34px}
 }
 @media (min-width:701px){#allrecords .ym .bento .m-chem .what{max-width:66%}}
@@ -647,9 +648,9 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
     </div>
   </div>
 
-  <div class="rs-sum"><div class="card flat" style="--f:#fff"><p>Контент-маркетолог и&nbsp;шеф-редактор, 11&nbsp;лет работаю с&nbsp;контентом, SEO и&nbsp;бренд-медиа. Создаю B2B- и&nbsp;B2C-контент для маркетплейсов, edtech-проектов и&nbsp;онлайн-сервисов.</p>
-      <p>Запускала и&nbsp;выстраивала редакционные процессы, управляла командами авторов от 10 человек. Работаю с&nbsp;полным циклом контента: ресерч, темы, интервью с&nbsp;экспертами, написание, редактура, SEO, публикация и&nbsp;анализ.</p>
-      <p>Работаю с&nbsp;ИИ-агентами (Claude Code, Codex, Antigravity): они берут на себя рутину и&nbsp;помогают с&nbsp;фактчеком, редактурой, корректурой и&nbsp;мониторингом публикаций.</p></div></div></div></section>
+  <div class="rs-sum"><div class="card flat" style="--f:#fff"><p><strong>11&nbsp;лет работаю с&nbsp;контентом</strong>, SEO и&nbsp;бренд-медиа. Создаю B2B- и&nbsp;B2C-контент для маркетплейсов, edtech-проектов и&nbsp;онлайн-сервисов.</p>
+      <p><strong>Запускала и&nbsp;выстраивала редакционные процессы</strong>, управляла командами авторов от 10 человек. Работаю с&nbsp;полным циклом контента: ресерч, темы, интервью с&nbsp;экспертами, написание, редактура, SEO, публикация и&nbsp;анализ.</p>
+      <p><strong>Работаю с&nbsp;ИИ-агентами</strong> (Claude Code, Codex, Antigravity): они берут на себя рутину и&nbsp;помогают с&nbsp;фактчеком, редактурой, корректурой и&nbsp;мониторингом публикаций.</p></div></div></div></section>
 </main></div><div class="ym"><section class="stats"><div class="wrap"><div class="stat"><b>11&nbsp;лет</b><span>в&nbsp;контенте</span></div><div class="stat"><b>10+</b><span>человек в&nbsp;командах</span></div><div class="stat"><b>3-е</b><span>место в&nbsp;конкурсе «Редактор года 2024» Максима Ильяхова</span></div><div class="stat"><b>50+</b><span>компаниям помогла с&nbsp;контентом в&nbsp;разных форматах</span></div></div></section></div>
 <div class="ym"><section class="sec dark rs-now"><div class="wrap"><h2 id="exp">Где работаю <span class="ye">сейчас</span></h2><div class="nowgrid">
   <div class="job now" style="--f:#ffc59a"><div class="jart" aria-hidden="true"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="38" y="28" width="140" height="98" rx="12" fill="#1f1a24" /><rect x="32" y="22" width="140" height="98" rx="12" fill="#fffdf8" /><rect x="44" y="34" width="116" height="74" rx="5" fill="#fff" stroke-width="3.5"/><path d="M56 48H112" fill="none" stroke="#e0488c" stroke-width="10"/><path d="M56 64H148M56 78H148M56 92H126" fill="none" stroke="#cfc7d3" stroke-width="6"/><path d="M14 126H190L202 146Q202 152 194 152H10Q2 152 2 146Z" fill="#12a596" /><path d="M84 126 90 136H114L120 126" fill="none" /><g transform="translate(212 78) rotate(6)"><path d="M0 40V72M-16 74H16" fill="none" /><path d="M-24 4V14C-24 46 24 46 24 14V4" fill="none" /><rect x="-15" y="-46" width="30" height="72" rx="15" fill="#ffd84d" /><path d="M-15-22H-3M-15-8H-3M-15 6H-3" fill="none" /></g></g></svg></div><div class="when"><b>Август 2026</b>— сейчас</div>
