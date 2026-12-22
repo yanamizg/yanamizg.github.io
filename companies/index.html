@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
 <meta name="yandex-verification" content="17e178c03eb49915" />
 <meta name="google-site-verification" content="q2xuBqu1k0RC1NLCSUJliOQYRr9JHCLIVa4kCQDESBQ" />
 <title>Портфолио по компаниям — Яна Мизгирёва</title>
@@ -114,7 +115,8 @@ addEventListener('DOMContentLoaded',()=>{
 /* бренд-медиа — лента */
 #allrecords .ym .strip{display:flex;gap:18px;margin-top:44px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(56px,calc((100vw - 1280px)/2 + 56px)) 26px;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
 #allrecords .ym .strip .card{flex:0 0 350px;min-height:430px;scroll-snap-align:center;gap:16px}
-#allrecords .ym .strip .pic{margin:-30px -30px 6px;height:196px;background-size:cover;background-position:center}
+#allrecords .ym .strip .pic{margin:-30px -30px 6px;height:196px;overflow:hidden}
+#allrecords .ym .strip .pic img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 #allrecords .ym .strip .card .num{font-size:44px;line-height:1}
 #allrecords .ym .strip .card .num.xl{font-size:96px}
 #allrecords .ym .strip .card .what{margin-top:0}
@@ -254,7 +256,8 @@ html.js #allrecords .ym .phone{transition:opacity .7s,translate .7s}html.js #all
 @media (max-width:700px){
 #allrecords .ym .sec,#allrecords .ym .ai{padding-top:76px;padding-bottom:72px}
 #allrecords .ym .hero{padding-top:96px}
-#allrecords .ym .photo{width:auto;height:370px;margin:0 24px 8px;border-radius:32px;background-position:50% 30%}
+#allrecords .ym .photo{width:auto;height:370px;margin:0 24px 8px;border-radius:32px}
+#allrecords .ym .photo .photo-img{border-radius:28px;object-position:50% 30%}
 #allrecords .ym .hero-text{padding-top:34px!important}
 #allrecords .ym .hero-actions{gap:8px;margin-top:30px}
 #allrecords .ym .hero-actions .btn{padding-left:20px;padding-right:20px;white-space:nowrap}
@@ -321,7 +324,9 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .card.flat:hover .stk{transform:rotate(-4deg) scale(1.05)}
 /* первый экран */
 #allrecords .ym .name .last{background:linear-gradient(transparent 60%,#ffd84d 60% 93%,transparent 93%);-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);width:max-content;max-width:100%;padding:0 .08em;margin-left:-.08em}
-#allrecords .ym .photo{border:4px solid #1f1a24;box-shadow:16px 16px 0 #1f1a24;overflow:visible}
+:root{color-scheme:light only}
+#allrecords .ym .photo{border:4px solid #1f1a24;box-shadow:16px 16px 0 #1f1a24;overflow:visible;background-image:none}
+#allrecords .ym .photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;border-radius:36px;display:block;z-index:1;pointer-events:none}
 #allrecords .ym .photo::before,#allrecords .ym .photo::after{display:none}
 #allrecords .ym .q{filter:none}
 #allrecords .ym .hs{position:absolute;display:block;z-index:3}#allrecords .ym .hs svg{display:block;width:100%}
@@ -450,7 +455,8 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .card.flat .what small{color:#463e4e}
 /* «Педсовет» */
 #allrecords .ym .withpic{padding-top:0}
-#allrecords .ym .cpic{height:230px;margin:0 -30px -4px;background-size:cover;background-position:50% 40%;border-bottom:4px solid #1f1a24;flex:none}
+#allrecords .ym .cpic{height:230px;margin:0 -30px -4px;border-bottom:4px solid #1f1a24;flex:none;overflow:hidden}
+#allrecords .ym .cpic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
 #allrecords .ym #pedsovet .span-7 .stk{height:170px}
 /* «Рыба» */
 #allrecords .ym .lite .award{background:#ffd84d;border:3px solid #1f1a24;box-shadow:4px 4px 0 #1f1a24;color:#1f1a24}
@@ -495,7 +501,8 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 /* Резюме */
 #allrecords .ym .rs-top{background:radial-gradient(rgba(31,26,36,.10) 1.3px,transparent 1.5px) 0 0/16px 16px,#fdf6e6;padding:150px 0 40px}
 #allrecords .ym .rs-top .cv-head{display:grid;grid-template-columns:270px 1fr;gap:64px;align-items:center}
-#allrecords .ym .cv-photo{position:relative;width:270px;height:320px;border:4px solid #1f1a24;box-shadow:12px 12px 0 #1f1a24;background-size:cover;background-position:50% 30%}
+#allrecords .ym .cv-photo{position:relative;width:270px;height:320px;border:4px solid #1f1a24;box-shadow:12px 12px 0 #1f1a24;background-image:none;overflow:visible}
+#allrecords .ym .cv-photo .photo-img{border-radius:24px;object-position:50% 30%}
 #allrecords .ym .cv-photo .hs1{width:112px;left:-52px;top:20px}#allrecords .ym .cv-photo .hs3{width:54px;right:-30px;top:34px}
 #allrecords .ym .rs-top h1{font-size:clamp(50px,7vw,100px);font-weight:900;letter-spacing:-.045em;line-height:.95}
 #allrecords .ym .rs-top .roles{font-size:26px;font-weight:500;margin-top:20px}
@@ -637,7 +644,7 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
   <path id="guil" d="M150 90 L56 200 L150 310 L214 310 L120 200 L214 90 Z M262 90 L168 200 L262 310 L326 310 L232 200 L326 90 Z"/>
 </defs></svg>
 <header class="hero">
-  <div class="photo" role="img" aria-label="Яна Мизгирёва"><i class="hs hs1"><svg viewBox="0 0 130 100" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20 8H110Q122 8 122 20V56Q122 68 110 68H62L42 90 40 68H20Q8 68 8 56V20Q8 8 20 8Z" fill="#fff" /><path d="M30 38 42 50 62 26" fill="none" stroke="#e0488c" stroke-width="9"/><path d="M78 30H104M78 46H96" fill="none" stroke="#12a596" stroke-width="8"/></g></svg></i><i class="hs hs2"><svg viewBox="20 0 160 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#c5b3ff" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#8d6bff" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#8d6bff" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#ffd84d" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#8d6bff" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><rect x="120" y="62" width="50" height="62" rx="6" fill="#fffdf8" /><path d="M130 78H160M130 90H160M130 102H148" fill="none" stroke="#cfc7d3" stroke-width="6"/><circle cx="134" cy="122" r="8" fill="#c5b3ff" /></g></svg></i><i class="hs hs3"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M30 5 37 22 55 23 41 35 46 53 30 43 14 53 19 35 5 23 23 22Z" fill="#ffd84d" /></g></svg></i><i class="hs hs4"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M30 5 37 22 55 23 41 35 46 53 30 43 14 53 19 35 5 23 23 22Z" fill="#ff9cc8" /></g></svg></i></div>
+  <div class="photo" ><img class="photo-img" src="/assets/yana-04.jpg" alt="Яна Мизгирёва"><i class="hs hs1"><svg viewBox="0 0 130 100" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20 8H110Q122 8 122 20V56Q122 68 110 68H62L42 90 40 68H20Q8 68 8 56V20Q8 8 20 8Z" fill="#fff" /><path d="M30 38 42 50 62 26" fill="none" stroke="#e0488c" stroke-width="9"/><path d="M78 30H104M78 46H96" fill="none" stroke="#12a596" stroke-width="8"/></g></svg></i><i class="hs hs2"><svg viewBox="20 0 160 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M60 150V168M100 150V168" fill="none" /><rect x="46" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><rect x="88" y="164" width="26" height="12" rx="6" fill="#1f1a24" /><path d="M44 104C24 108 22 124 30 134" fill="none" /><circle cx="31" cy="137" r="8" fill="#c5b3ff" /><rect x="44" y="92" width="72" height="60" rx="16" fill="#8d6bff" /><rect x="58" y="106" width="44" height="26" rx="7" fill="#fffdf8" stroke-width="3.5"/><path d="M66 115H94M66 124H84" fill="none" stroke="#8d6bff" stroke-width="4"/><path d="M80 28V14" fill="none" /><circle cx="80" cy="11" r="7" fill="#ffd84d" /><rect x="24" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="126" y="48" width="10" height="22" rx="5" fill="#c5b3ff" /><rect x="32" y="28" width="96" height="62" rx="20" fill="#8d6bff" /><rect x="44" y="40" width="72" height="38" rx="12" fill="#1f1a24" /><g stroke="#7ff5e6" stroke-width="5"><path d="M60 61C62 53 70 53 72 61M88 61C90 53 98 53 100 61M74 68C77 72 83 72 86 68" fill="none" /></g><path d="M116 104C130 106 136 112 138 120" fill="none" /><rect x="120" y="62" width="50" height="62" rx="6" fill="#fffdf8" /><path d="M130 78H160M130 90H160M130 102H148" fill="none" stroke="#cfc7d3" stroke-width="6"/><circle cx="134" cy="122" r="8" fill="#c5b3ff" /></g></svg></i><i class="hs hs3"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M30 5 37 22 55 23 41 35 46 53 30 43 14 53 19 35 5 23 23 22Z" fill="#ffd84d" /></g></svg></i><i class="hs hs4"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M30 5 37 22 55 23 41 35 46 53 30 43 14 53 19 35 5 23 23 22Z" fill="#ff9cc8" /></g></svg></i></div>
   <div class="wrap"><div class="hero-text">
     <svg class="q q-open" viewBox="30 70 320 260" aria-hidden="true"><use href="#guil" fill="#e0488c" stroke="#1f1a24" stroke-width="17" stroke-linejoin="round"/></svg>
     <div class="eyebrow">Портфолио</div>
@@ -695,7 +702,7 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
       <div><h2>«Педсовет»</h2><p class="meta"><b>Шеф-редактор</b>, июль 2024&nbsp;— сейчас<br>Онлайн-медиа и&nbsp;образовательная платформа для педагогов</p></div>
     </div>
     <div class="grid12">
-  <a class="card span-5  flat withpic" style="--f:#ffb3d3" href="https://pedsovet.org/"><div class="cpic" style="background-image:url(/assets/img/ped.jpg)"></div><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">pedsovet.org</span><div class="num pink-n"><span data-count="20" data-suffix="+">20+</span></div><div class="what">материалов в&nbsp;месяц выпускаю с&nbsp;авторами</div></a>
+  <a class="card span-5  flat withpic" style="--f:#ffb3d3" href="https://pedsovet.org/"><div class="cpic"><img src="/assets/img/ped.jpg" alt=""></div><div class="go">↗</div><span class="tag p" style="margin-bottom:auto">pedsovet.org</span><div class="num pink-n"><span data-count="20" data-suffix="+">20+</span></div><div class="what">материалов в&nbsp;месяц выпускаю с&nbsp;авторами</div></a>
   <div class="card span-7 flat " style="--f:#b9dcff"><div class="stk" aria-hidden="true"><svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#1f1a24" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><g transform="translate(50 82) scale(1)"><path d="M-37 78C-39 36-24 21 0 21S39 36 37 78Z" fill="#12a596" /><path d="M-22-4C-22-22 22-22 22-4V6C22 18 12 25 0 25S-22 18-22 6Z" fill="#f3c6a0" /><path d="M-23 2C-29-30-6-32 4-28 22-30 27-16 23 2 20-8 14-13 6-13-4-10-14-13-19-9-21-6-22-2-23 2Z" fill="#7a4a2b" /><rect x="-17" y="-3" width="14" height="12" rx="5" fill="none" stroke-width="3"/><rect x="3" y="-3" width="14" height="12" rx="5" fill="none" stroke-width="3"/><path d="M-3 2H3" fill="none" stroke-width="3"/><circle cx="-8" cy="3" r="1.5" fill="#1f1a24" /><circle cx="8" cy="3" r="1.5" fill="#1f1a24" /><path d="M-6 15C-3 18 3 18 6 15" fill="none" stroke-width="3.5"/></g><g transform="translate(190 82) scale(1)"><circle cx="0" cy="-30" r="12" fill="#1f1a24" /><path d="M-37 78C-39 36-24 21 0 21S39 36 37 78Z" fill="#ffd84d" /><path d="M-22-4C-22-22 22-22 22-4V6C22 18 12 25 0 25S-22 18-22 6Z" fill="#c98a5e" /><path d="M-23 4C-28-28 28-28 23 4 20-8 8-12 0-14-8-12-20-8-23 4Z" fill="#1f1a24" /><circle cx="-8" cy="3" r="1.5" fill="#1f1a24" /><circle cx="8" cy="3" r="1.5" fill="#1f1a24" /><path d="M-6 11C-3 15 3 15 6 11" fill="none" stroke-width="3.5"/></g><g transform="translate(120 72) scale(1.12)"><path d="M0-33C-14-36-25-29-27-19-35-13-34-3-31 3-37 9-36 19-30 23-31 32-22 36-15 32H15C22 36 31 32 30 23 36 19 37 9 31 3 34-3 35-13 27-19 25-29 14-36 0-33Z" fill="#ffcf5a" /><path d="M-29 6C-26 9-26 13-28 17M29 6C26 9 26 13 28 17" fill="none" stroke-width="3"/><path d="M-37 78C-39 36-24 21 0 21S39 36 37 78Z" fill="#e0488c" /><path d="M-22-4C-22-22 22-22 22-4V6C22 18 12 25 0 25S-22 18-22 6Z" fill="#ffe0cc" /><path d="M-22 1C-25-22-8-25 2-22 18-24 25-14 22 1 18-7 12-10 5-13-3-6-14-5-22 1Z" fill="#ffcf5a" /><circle cx="-8" cy="3" r="1.5" fill="#1f1a24" /><circle cx="8" cy="3" r="1.5" fill="#1f1a24" /><path d="M-6 11C-3 15 3 15 6 11" fill="none" stroke-width="3.5"/></g><rect x="12" y="140" width="216" height="20" rx="8" fill="#fffdf8" /><path d="M30 160V174M210 160V174" fill="none" stroke-width="7"/><path d="M88 140 82 104Q81 98 88 98H152Q159 98 158 104L152 140Z" fill="#8d6bff" /><circle cx="120" cy="119" r="6" fill="#fffdf8" stroke-width="3.5"/><g transform="translate(46 134) rotate(-6)"><rect x="-22" y="-6" width="44" height="10" rx="3" fill="#fff" stroke-width="3.5"/><rect x="-18" y="-15" width="40" height="9" rx="3" fill="#ff9cc8" stroke-width="3.5"/></g><path d="M182 122H204V134Q204 140 198 140H188Q182 140 182 134Z" fill="#fff" /><path d="M204 126C214 124 214 136 204 134" fill="none" stroke-width="3.5"/><path d="M170 6H222Q230 6 230 14V26Q230 34 222 34H196L186 43 184 34H170Q162 34 162 26V14Q162 6 170 6Z" fill="#fff" transform="translate(-152 0)"/><path d="M23 20 30 26 41 14" fill="none" stroke="#e0488c"/><path d="M51 20H64" fill="none" stroke="#12a596" stroke-width="6"/></g></svg></div><span class="tag t">Что сделала</span><div class="head2">Наладила работу контент-отдела</div><p class="body">Выстроила регулярный выпуск материалов, описала процессы, написала инструкции и&nbsp;шаблоны</p><div class="chips"><span class="lbl">Для кого пишем:</span><span class="chip">учителя</span><span class="chip">воспитатели</span><span class="chip">психологи</span><span class="chip">логопеды</span><span class="chip">дефектологи</span></div></div>
   <div class="card span-12 flat " style="--f:#fff"><span class="tag">Как выходит материал</span><div class="pipe pipe6 reveal" style="margin-top:20px">
   <div class="rail"></div>
