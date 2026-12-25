@@ -638,6 +638,19 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .bcard:hover .bcard-ic{transform:rotate(-5deg) scale(1.06)}
 #allrecords .ym .bcard h3{font-size:28px;font-weight:900;letter-spacing:-.025em;line-height:1.12;margin:0;color:#1f1a24}
 #allrecords .ym .bcard .bcard-foot{margin-top:auto;padding-top:12px}
+#allrecords .ym .blog-ext{padding:76px 0 88px;background:var(--bg2)}
+#allrecords .ym .blog-ext h2{font-size:clamp(34px,4vw,54px);font-weight:900;letter-spacing:-.035em;line-height:1.05;margin-top:12px}
+#allrecords .ym .bext-list{display:grid;gap:16px;margin-top:30px}
+#allrecords .ym .bext{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 26px;border-radius:22px;background:#fffdf8;border:3px solid #1f1a24;box-shadow:5px 5px 0 #1f1a24;color:#1f1a24;text-decoration:none;transition:transform .15s,box-shadow .15s}
+#allrecords .ym .bext:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #1f1a24}
+#allrecords .ym .bext:hover .more-btn{transform:translateX(4px)}
+#allrecords .ym .bext-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+#allrecords .ym .bext-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#allrecords .ym .bext-src{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:2px solid #1f1a24;color:#1f1a24}
+#allrecords .ym .bext-meta{font-size:14px;font-weight:700;color:#5c5366}
+#allrecords .ym .bext-title{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.015em;color:#1f1a24}
+#allrecords .ym .bext .more-btn{flex:none}
+@media (max-width:700px){#allrecords .ym .blog-ext{padding:56px 0 68px}#allrecords .ym .bext{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 20px}#allrecords .ym .bext-title{font-size:18px}}
 #allrecords .ym .aip~*{margin:0}
 #allrecords .ym .contact p:not(.note){font-size:19px;line-height:1.6;margin-top:26px;color:#1f1a24;max-width:640px}
 #allrecords .ym .contact>.wrap>.ct-art{margin:0}
@@ -806,7 +819,7 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
   <p>В&nbsp;работе у&nbsp;меня подключены сразу три инструмента: Claude Code, Antigravity и&nbsp;Codex. Во всех трёх оформлены базовые подписки по 20 долларов в&nbsp;месяц, которые и&nbsp;так оплачены под ежедневные клиентские задачи. Большую часть работы я&nbsp;делаю в&nbsp;Claude Code. Лимит на объём работы, который обновляется раз в&nbsp;пять часов, есть у&nbsp;каждого инструмента, но именно клодовские лимиты улетают быстрее всего&nbsp;— на больших правках 90% может сгореть незаметно.</p>
   <p>Чтобы не простаивать в&nbsp;ожидании сброса и&nbsp;свободно переключаться между моделями, все три агента подключены к&nbsp;одной общей папке-базе. Они знают мои правила, опыт, тон и&nbsp;текущие задачи, ведут общий журнал и&nbsp;оставляют друг другу короткую записку в&nbsp;файле передачи эстафеты: что уже сделано, где лежат файлы и&nbsp;на чём мы остановились. Если у&nbsp;одного сгорел лимит или нужна другая модель под дизайн, следующий открывает записку и&nbsp;сразу подхватывает задачу.</p>
 </div>
-<div class="callout">Весь переезд занял четыре рабочие сессии и&nbsp;169 рублей за домен. Главный плюс работы с&nbsp;агентами&nbsp;— пропадает страх новичка «сейчас всё испорчу»: когда знаешь, что любую деталь можно поправить за вечер, собирать свой проект становится драйвово. Подробнее о&nbsp;моей системе проверок текстов читайте в&nbsp;статье <a href="/ai/">«Как устроена моя <span class="nob">ИИ-редакция»&nbsp;↗</span></a>.</div></div>
+<div class="callout">Весь переезд занял четыре рабочие сессии и&nbsp;169 рублей за домен. Главный плюс работы с&nbsp;агентами&nbsp;— пропадает страх новичка «сейчас всё испорчу»: когда знаешь, что любую деталь можно поправить за вечер, собирать свой проект становится драйвово. Подробнее о&nbsp;моей системе проверок текстов читайте в&nbsp;статье <a href="/ai/">«Как устроена моя <span class="nob">ИИ-редакция»&nbsp;↗</span></a>, а&nbsp;обсудить эту историю можно <a href="https://vc.ru/ai/3353242-portfolio-za-169-rublei-v-god-kak-ya-sobrala-s-tremya-ii-agentami-svoi-sait" target="_blank" rel="noopener">в&nbsp;комментариях на&nbsp;<span class="nob">vc.ru&nbsp;↗</span></a>.</div></div>
 </section>
   <section class="ai alt lite ai-faq" id="faq">
   <div class="wrap">
