@@ -548,6 +548,7 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 @keyframes sc-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes sc-pulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(8deg)}}
 #allrecords .ym .ai-why{background:#ffd84d;border-top:4px solid #1f1a24;padding:80px 0 84px}
+#allrecords .ym .ai-why h2{overflow-wrap:break-word;hyphens:auto}
 #allrecords .ym .ai-why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:50px}
 #allrecords .ym .ai-why .cols{display:grid;gap:18px}
 #allrecords .ym .aip p{font-size:19px;line-height:1.6}#allrecords .ym .ai-why p{color:#1f1a24}
@@ -555,6 +556,14 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .aip .conv .st p{font-size:14.5px;line-height:1.45}
 #allrecords .ym .aip .card p.body,#allrecords .ym .aip .card .body{font-size:16px;line-height:1.5}
 #allrecords .ym .aip .dark .callout{background:#ffd84d;border:0;color:#1f1a24;border-radius:28px;padding:30px 34px;font-size:20px;margin-top:18px;font-weight:500}
+#allrecords .ym .aip .bgrid-2 .card .num{font-size:clamp(44px,4.6vw,68px);line-height:1;font-weight:900;letter-spacing:-.04em;color:#1f1a24;margin-bottom:6px}
+#allrecords .ym .aip .bquote{display:grid;grid-template-columns:168px minmax(0,1fr);gap:28px;align-items:center;background:#ffd84d;color:#1f1a24;border-radius:28px;padding:28px 34px;margin-top:28px}
+#allrecords .ym .aip .bquote-img{width:168px;height:168px;border-radius:22px;object-fit:cover;object-position:62% 20%;border:3px solid #1f1a24;box-shadow:5px 5px 0 #1f1a24;display:block}
+#allrecords .ym .aip .bquote-txt{font-size:20px;line-height:1.5;font-weight:500;margin:0;color:#1f1a24}
+#allrecords .ym .aip .bquote-who{margin-top:14px;font-size:15px;font-weight:800;color:#1f1a24;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+#allrecords .ym .aip .bquote-who a{color:#b01d63;font-weight:800;text-decoration:underline;text-decoration-color:rgba(176,29,99,.55);text-underline-offset:4px;text-decoration-thickness:2.5px}
+#allrecords .ym .aip .bquote-who a:hover{color:#1f1a24;background:rgba(255,255,255,.7);border-radius:4px}
+@media (max-width:700px){#allrecords .ym .aip .bquote{grid-template-columns:1fr;gap:18px;padding:24px}#allrecords .ym .aip .bquote-img{width:112px;height:112px}}
 #allrecords .ym .aip .lite .tools{margin-top:48px}#allrecords .ym .aip .tools .card{min-height:300px}#allrecords .ym .aip .tools .card .head2{margin-top:auto;padding-top:84px;padding-right:0}
 #allrecords .ym .aip .tools .card{gap:12px;justify-content:flex-start}#allrecords .ym .aip .tools .card .head2{margin-top:0}
 #allrecords .ym .aip .tools .ti{right:auto;left:26px;top:24px}

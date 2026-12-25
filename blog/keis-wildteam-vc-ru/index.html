@@ -571,6 +571,7 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 @keyframes sc-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes sc-pulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(8deg)}}
 #allrecords .ym .ai-why{background:#ffd84d;border-top:4px solid #1f1a24;padding:80px 0 84px}
+#allrecords .ym .ai-why h2{overflow-wrap:break-word;hyphens:auto}
 #allrecords .ym .ai-why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:50px}
 #allrecords .ym .ai-why .cols{display:grid;gap:18px}
 #allrecords .ym .aip p{font-size:19px;line-height:1.6}#allrecords .ym .ai-why p{color:#1f1a24}
@@ -578,6 +579,14 @@ html.js #allrecords .ym .phone,html.js #allrecords .ym .phone:not(.in){opacity:1
 #allrecords .ym .aip .conv .st p{font-size:14.5px;line-height:1.45}
 #allrecords .ym .aip .card p.body,#allrecords .ym .aip .card .body{font-size:16px;line-height:1.5}
 #allrecords .ym .aip .dark .callout{background:#ffd84d;border:0;color:#1f1a24;border-radius:28px;padding:30px 34px;font-size:20px;margin-top:18px;font-weight:500}
+#allrecords .ym .aip .bgrid-2 .card .num{font-size:clamp(44px,4.6vw,68px);line-height:1;font-weight:900;letter-spacing:-.04em;color:#1f1a24;margin-bottom:6px}
+#allrecords .ym .aip .bquote{display:grid;grid-template-columns:168px minmax(0,1fr);gap:28px;align-items:center;background:#ffd84d;color:#1f1a24;border-radius:28px;padding:28px 34px;margin-top:28px}
+#allrecords .ym .aip .bquote-img{width:168px;height:168px;border-radius:22px;object-fit:cover;object-position:62% 20%;border:3px solid #1f1a24;box-shadow:5px 5px 0 #1f1a24;display:block}
+#allrecords .ym .aip .bquote-txt{font-size:20px;line-height:1.5;font-weight:500;margin:0;color:#1f1a24}
+#allrecords .ym .aip .bquote-who{margin-top:14px;font-size:15px;font-weight:800;color:#1f1a24;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+#allrecords .ym .aip .bquote-who a{color:#b01d63;font-weight:800;text-decoration:underline;text-decoration-color:rgba(176,29,99,.55);text-underline-offset:4px;text-decoration-thickness:2.5px}
+#allrecords .ym .aip .bquote-who a:hover{color:#1f1a24;background:rgba(255,255,255,.7);border-radius:4px}
+@media (max-width:700px){#allrecords .ym .aip .bquote{grid-template-columns:1fr;gap:18px;padding:24px}#allrecords .ym .aip .bquote-img{width:112px;height:112px}}
 #allrecords .ym .aip .lite .tools{margin-top:48px}#allrecords .ym .aip .tools .card{min-height:300px}#allrecords .ym .aip .tools .card .head2{margin-top:auto;padding-top:84px;padding-right:0}
 #allrecords .ym .aip .tools .card{gap:12px;justify-content:flex-start}#allrecords .ym .aip .tools .card .head2{margin-top:0}
 #allrecords .ym .aip .tools .ti{right:auto;left:26px;top:24px}
@@ -775,7 +784,7 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
     </div>
   </section>
   <section class="ai-why">
-  <div class="wrap"><h2>Задача: зачем инжиниринговой компании блог на&nbsp;vc.ru для&nbsp;найма</h2><div class="cols"><p>WildTeam&nbsp;— инжиниринговая компания и&nbsp;проектное бюро с&nbsp;2018 года. Команда занимается жилой, общественной и&nbsp;промышленной архитектурой: проектировала филиал Третьяковской галереи, дата-центры для&nbsp;Яндекса, ВКонтакте, Т&#8209;Банка и&nbsp;Wildberries, заводы для&nbsp;крупнейших мировых производителей булочек для&nbsp;McDonald’s.</p>
+  <div class="wrap"><h2>Задача: зачем бюро блог на&nbsp;vc.ru для&nbsp;найма</h2><div class="cols"><p>WildTeam&nbsp;— инжиниринговая компания и&nbsp;проектное бюро с&nbsp;2018 года. Команда занимается жилой, общественной и&nbsp;промышленной архитектурой: проектировала филиал Третьяковской галереи, дата-центры для&nbsp;Яндекса, ВКонтакте, Т&#8209;Банка и&nbsp;Wildberries, заводы для&nbsp;крупнейших мировых производителей булочек для&nbsp;McDonald’s.</p>
 <p>В&nbsp;редакцию «Рыба» обратилась основательница и&nbsp;генеральный директор WildTeam Мария Болдырева с&nbsp;необычным для&nbsp;контент-маркетинга запросом. В&nbsp;онлайне компания почти не светилась, а&nbsp;сотрудников искала через посевы в&nbsp;Telegram и&nbsp;профильные площадки. В&nbsp;строительстве с&nbsp;сильными кадрами ещё сложнее, чем в&nbsp;IT, поэтому Мария хотела развивать HR&#8209;бренд через блог на&nbsp;vc.ru и&nbsp;получать стабильный поток откликов от&nbsp;опытных специалистов.</p>
 <p>Сначала мы честно пытались отговорить Марию от&nbsp;этой идеи. Ведение блога на&nbsp;vc.ru обычно заказывают ради B2B&#8209;лидов, а&nbsp;не&nbsp;для&nbsp;поиска сотрудников, и&nbsp;мы не были уверены, что статьи о&nbsp;проектировании зацепят площадку. Всё изменилось на&nbsp;установочном созвоне: компания перенесла айтишный Agile в&nbsp;консервативное проектирование. Для&nbsp;строительной отрасли это вызов и&nbsp;повод поспорить&nbsp;— а&nbsp;дискуссионные темы на&nbsp;vc.ru работают лучше всего.</p></div></div>
 </section><section class="ai dark">
@@ -810,23 +819,36 @@ document.querySelectorAll('.ym a.card').forEach(c=>{c.addEventListener('pointerm
 </section><section class="ai dark">
   <div class="wrap"><h2>Результаты продвижения <span class="ye">HR&#8209;бренда на&nbsp;vc.ru</span></h2><div class="bgrid-2">
   <div class="card flat" style="--f:#ffd84d">
-    <div class="head2">10 статей и&nbsp;288 комментариев</div>
-    <p class="body">Столько вышло в&nbsp;блоге Марии с&nbsp;июня 2024 по&nbsp;январь 2025&nbsp;года&nbsp;— живые профессиональные дискуссии для&nbsp;консервативной строительной сферы.</p>
+    <div class="num"><span data-count="10">10</span></div>
+    <div class="head2">статей за&nbsp;7&nbsp;месяцев</div>
+    <p class="body">Вышли в&nbsp;блоге Марии с&nbsp;июня 2024 по&nbsp;январь 2025&nbsp;года&nbsp;— без бесконечных правок и&nbsp;срывов сроков.</p>
   </div>
   <div class="card flat" style="--f:#a5e6de">
-    <div class="head2">Найм напрямую со&nbsp;статей</div>
-    <p class="body">В&nbsp;команду пришёл дефицитный специалист-генпланист: прочитал материалы на&nbsp;vc.ru, откликнулся на&nbsp;собеседование и&nbsp;получил офер.</p>
+    <div class="num"><span data-count="288">288</span></div>
+    <div class="head2">комментариев на&nbsp;vc.ru</div>
+    <p class="body">Живые профессиональные споры вокруг Agile и&nbsp;условий работы в&nbsp;консервативной строительной сфере.</p>
   </div>
   <div class="card flat" style="--f:#ffb3d3">
-    <div class="head2">Пауза из&#8209;за перегруза HR</div>
-    <p class="body">В&nbsp;какой&#8209;то момент пришлось сознательно сделать большой перерыв в&nbsp;публикациях: заявок от&nbsp;кандидатов стало слишком много, и&nbsp;HR&#8209;отдел не&nbsp;успевал их разбирать.</p>
+    <div class="num"><span data-count="23000">23&nbsp;000</span></div>
+    <div class="head2">показов у&nbsp;первой статьи</div>
+    <p class="body">3&nbsp;000 просмотров, 59&nbsp;комментариев и&nbsp;побочный B2B&#8209;запрос от&nbsp;крупной компании на&nbsp;внедрение Agile.</p>
   </div>
   <div class="card flat" style="--f:#b9dcff">
-    <div class="head2">Побочный B2B&#8209;эффект</div>
-    <p class="body">Со&nbsp;статей пришёл запрос от&nbsp;крупной инжиниринговой компании на&nbsp;помощь во&nbsp;внедрении Agile&nbsp;— блог сработал ещё и&nbsp;на&nbsp;деловую репутацию.</p>
+    <div class="num">Офер</div>
+    <div class="head2">найм и&nbsp;пауза из&#8209;за перегруза HR</div>
+    <p class="body">Со&nbsp;статей пришёл дефицитный генпланист, а&nbsp;позже публикации поставили на&nbsp;паузу: заявок стало слишком много, и&nbsp;HR не&nbsp;успевал их разбирать.</p>
   </div>
 </div>
-<div class="callout" style="margin-top:30px">«Для&nbsp;меня бесценно, что команда поняла мой бизнес, мне не&nbsp;нужно дополнительно что&#8209;то объяснять и&nbsp;рассказывать. Все статьи выходят в&nbsp;срок, все обязательства выполняются».&nbsp;— Мария Болдырева, CEO WildTeam. Исходный агентский кейс редакции «Рыба» можно посмотреть <a href="https://ryba.team/cases/wildteam" target="_blank" rel="noopener">на&nbsp;сайте <span class="nob">«Рыбы»&nbsp;↗</span></a>.</div></div>
+<div class="bquote">
+  <img class="bquote-img" src="/assets/img/maria-boldyreva.jpg" alt="Мария Болдырева, CEO WildTeam">
+  <div>
+    <p class="bquote-txt">«Для&nbsp;меня бесценно, что команда поняла мой бизнес, мне не&nbsp;нужно дополнительно что&#8209;то объяснять и&nbsp;рассказывать. Все статьи выходят в&nbsp;срок, все обязательства выполняются».</p>
+    <div class="bquote-who">
+      <span>Мария Болдырева, CEO WildTeam</span>
+      <a href="https://ryba.team/cases/wildteam" target="_blank" rel="noopener">Исходный кейс редакции <span class="nob">«Рыба»&nbsp;↗</span></a>
+    </div>
+  </div>
+</div></div>
 </section><section class="ai-why">
   <div class="wrap"><h2>Что из&nbsp;этого кейса может забрать другой бизнес</h2><div class="cols"><p><strong>1. Ищите спорную практику, а&nbsp;не&nbsp;идеальную картинку.</strong> В&nbsp;контент-маркетинге для&nbsp;найма кандидатов цепляют не&nbsp;общие слова о&nbsp;ценностях, а&nbsp;конкретика: непривычный подход к&nbsp;процессам, реальные бюджеты, честный разговор о&nbsp;том, кому у&nbsp;вас будет некомфортно.</p>
 <p><strong>2. Закрепляйте одну постоянную команду.</strong> Связка «шеф-редактор + один автор» быстро считывает голос руководителя и&nbsp;контекст бизнеса, поэтому согласования не&nbsp;превращаются в&nbsp;бесконечные круги правок.</p>
